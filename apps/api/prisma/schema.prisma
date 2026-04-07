@@ -1,0 +1,206 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ─── Enums ────────────────────────────────────────────────────────────────────
+
+enum Role {
+  ADMIN
+  OWNER
+  STAFF
+  TENANT
+}
+
+enum RoomStatus {
+  AVAILABLE
+  OCCUPIED
+  MAINTENANCE
+}
+
+enum LeaseStatus {
+  PENDING
+  ACTIVE
+  ENDED
+}
+
+enum PaymentStatus {
+  PENDING
+  PAID
+  OVERDUE
+  FAILED
+}
+
+enum PaymentMethod {
+  GCASH
+  PAYMAYA
+  CARD
+  BANK_TRANSFER
+  MANUAL
+}
+
+enum MaintenanceStatus {
+  OPEN
+  IN_PROGRESS
+  RESOLVED
+}
+
+// ─── Models ───────────────────────────────────────────────────────────────────
+
+model User {
+  id           String   @id @default(uuid())
+  name         String
+  email        String   @unique
+  passwordHash String?
+  googleId     String?  @unique
+  role         Role     @default(TENANT)
+  profilePhoto String?
+  fcmToken     String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  // Relations
+  ownedProperties  Property[]
+  staffOf          Property?         @relation("StaffMembers", fields: [staffPropertyId], references: [id])
+  staffPropertyId  String?
+  tenant           Tenant?
+  sentMessages     Message[]         @relation("SentMessages")
+  receivedMessages Message[]         @relation("ReceivedMessages")
+
+  @@map("users")
+}
+
+model Property {
+  id          String   @id @default(uuid())
+  ownerId     String
+  name        String
+  address     String
+  description String?
+  photos      String[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Relations
+  owner         User           @relation(fields: [ownerId], references: [id])
+  staff         User[]         @relation("StaffMembers")
+  rooms         Room[]
+  announcements Announcement[]
+
+  @@map("properties")
+}
+
+model Room {
+  id          String     @id @default(uuid())
+  propertyId  String
+  roomNumber  String
+  type        String
+  price       Float
+  status      RoomStatus @default(AVAILABLE)
+  photos      String[]
+  amenities   String[]
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  // Relations
+  property            Property             @relation(fields: [propertyId], references: [id])
+  tenants             Tenant[]
+  maintenanceRequests MaintenanceRequest[]
+
+  @@unique([propertyId, roomNumber])
+  @@map("rooms")
+}
+
+model Tenant {
+  id         String      @id @default(uuid())
+  userId     String      @unique
+  roomId     String
+  leaseStart DateTime
+  leaseEnd   DateTime
+  status     LeaseStatus @default(PENDING)
+  createdAt  DateTime    @default(now())
+  updatedAt  DateTime    @updatedAt
+
+  // Relations
+  user                User                 @relation(fields: [userId], references: [id])
+  room                Room                 @relation(fields: [roomId], references: [id])
+  payments            Payment[]
+  maintenanceRequests MaintenanceRequest[]
+
+  @@map("tenants")
+}
+
+model Payment {
+  id         String        @id @default(uuid())
+  tenantId   String
+  amount     Float
+  status     PaymentStatus @default(PENDING)
+  method     PaymentMethod?
+  dueDate    DateTime
+  paidAt     DateTime?
+  receiptUrl String?
+  // PayMongo reference
+  paymongoId String?       @unique
+  createdAt  DateTime      @default(now())
+  updatedAt  DateTime      @updatedAt
+
+  // Relations
+  tenant Tenant @relation(fields: [tenantId], references: [id])
+
+  @@map("payments")
+}
+
+model MaintenanceRequest {
+  id             String            @id @default(uuid())
+  tenantId       String
+  roomId         String
+  title          String
+  description    String
+  status         MaintenanceStatus @default(OPEN)
+  photos         String[]
+  assignedTo     String?
+  resolutionNote String?
+  cost           Float?
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @updatedAt
+
+  // Relations
+  tenant Tenant @relation(fields: [tenantId], references: [id])
+  room   Room   @relation(fields: [roomId], references: [id])
+
+  @@map("maintenance_requests")
+}
+
+model Message {
+  id         String   @id @default(uuid())
+  senderId   String
+  receiverId String
+  content    String
+  read       Boolean  @default(false)
+  sentAt     DateTime @default(now())
+
+  // Relations
+  sender   User @relation("SentMessages", fields: [senderId], references: [id])
+  receiver User @relation("ReceivedMessages", fields: [receiverId], references: [id])
+
+  @@map("messages")
+}
+
+model Announcement {
+  id         String   @id @default(uuid())
+  propertyId String
+  title      String
+  body       String
+  createdAt  DateTime @default(now())
+
+  // Relations
+  property Property @relation(fields: [propertyId], references: [id])
+
+  @@map("announcements")
+}
