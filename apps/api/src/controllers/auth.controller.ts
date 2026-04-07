@@ -54,4 +54,11 @@ export const authController = {
     const user = await authService.getMe(req.user!.id);
     res.json({ success: true, data: user });
   },
+
+  async googleLogin(req: Request, res: Response): Promise<void> {
+    const { idToken } = req.body;
+    if (!idToken) { res.status(400).json({ success: false, error: 'idToken required' }); return; }
+    const result = await authService.googleLogin(idToken);
+    res.json({ success: true, data: result });
+  },
 };

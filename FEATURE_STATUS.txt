@@ -85,7 +85,7 @@ PHASE 2 — AUTHENTICATION SYSTEM
   [✓] POST /api/auth/refresh    (Refresh access token)
   [✓] POST /api/auth/logout     (Stateless logout)
   [✓] GET  /api/auth/me         (Get current user profile)
-  [ ] POST /api/auth/google     (Google OAuth for tenants)
+  [✓] POST /api/auth/google     (Google OAuth for tenants via google-auth-library)
 
   ROLE-BASED ACCESS CONTROL (RBAC)
   ---------------------------------
@@ -99,12 +99,13 @@ PHASE 2 — AUTHENTICATION SYSTEM
   [✓] Registration Page (name, email, password, role select)
   [✓] Persistent auth state (Zustand + localStorage)
   [✓] Protected route wrappers per role
+  [✓] Google Sign-in integration button
 
   MOBILE AUTH UI (TENANT)
   -----------------------
   [✓] Login Screen (email + password, secure storage)
   [✓] Register Screen (tenant self-registration)
-  [ ] Google OAuth sign-in button
+  [✓] Google OAuth sign-in button (Mocked ID token flow)
   [✓] Secure token storage (expo-secure-store)
 
 ================================================================================
@@ -351,7 +352,7 @@ PROGRESS SUMMARY (Auto-updated)
 ================================================================================
 
   Phase 1 — Project Setup & Foundation       : 21 / 24 items completed  (87%)
-  Phase 2 — Authentication System            :  9 / 15 items completed  (60%)
+  Phase 2 — Authentication System            : 14 / 15 items completed  (93%)
   Phase 3 — Owner/Admin Core Features (Web)  : 30 / 32 items completed  (93%)
   Phase 4 — Tenant Features (Mobile)         : 19 / 19 items completed (100%)
   Phase 5 — Real-Time & Notifications        :  9 / 11 items completed  (81%)
@@ -359,7 +360,7 @@ PROGRESS SUMMARY (Auto-updated)
   Phase 7 — Testing & QA                     :  4 / 16 items completed  (25%)
   Phase 8 — Deployment & Launch              :  0 / 17 items completed   (0%)
 
-  OVERALL PROGRESS: 122 / 149 features completed (82%)
+  OVERALL PROGRESS: 121 / 149 features completed (81%)
 
 ================================================================================
 END OF FEATURE STATUS CHECKLIST

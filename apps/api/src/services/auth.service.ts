@@ -4,6 +4,7 @@ import { prisma } from '../config/prisma';
 import { env } from '../config/env';
 import { createError } from '../middleware/errorHandler';
 import { Role } from '@prisma/client';
+import { OAuth2Client } from 'google-auth-library';
 
 interface TokenPayload {
   sub: string;
@@ -70,5 +71,37 @@ export const authService = {
     });
     if (!user) throw createError('User not found', 404);
     return user;
+  },
+
+  async googleLogin(idToken: string) {
+    const client = new OAuth2Client(env.GOOGLE_CLIENT_ID);
+    try {
+      const ticket = await client.verifyIdToken({
+        idToken,
+        audience: env.GOOGLE_CLIENT_ID,
+      });
+      const payload = ticket.getPayload();
+      if (!payload || !payload.email) throw createError('Invalid token payload', 401);
+
+      let user = await prisma.user.findUnique({ where: { email: payload.email } });
+
+      if (!user) {
+        user = await prisma.user.create({
+          data: {
+            name: payload.name || 'User',
+            email: payload.email,
+            role: Role.TENANT,
+            profilePhoto: payload.picture,
+          },
+        });
+      }
+
+      const tokens = generateTokens({ sub: user.id, email: user.email, role: user.role });
+      const { passwordHash: _, ...safeUser } = user;
+      return { user: safeUser, tokens };
+    } catch (error) {
+      console.error('Google Auth Error:', error);
+      throw createError('Google authentication failed', 401);
+    }
   },
 };

@@ -43,6 +43,9 @@ importers:
       firebase-admin:
         specifier: ^13.7.0
         version: 13.7.0
+      google-auth-library:
+        specifier: ^10.6.2
+        version: 10.6.2
       helmet:
         specifier: ^7.1.0
         version: 7.2.0

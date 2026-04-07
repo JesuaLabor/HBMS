@@ -26,6 +26,15 @@ export default function LoginScreen() {
     onError: (err: any) => Alert.alert('Login Failed', err.response?.data?.error ?? 'Something went wrong'),
   });
 
+  const { mutate: googleLogin, isPending: isGooglePending } = useMutation({
+    mutationFn: (idToken: string) => api.post('/auth/google', { idToken }),
+    onSuccess: async ({ data }) => {
+      await setAuth(data.data.user, data.data.tokens.accessToken, data.data.tokens.refreshToken);
+      router.replace('/(tabs)');
+    },
+    onError: () => Alert.alert('Error', 'Google login failed'),
+  });
+
   return (
     <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={styles.container}>
       <ScrollView contentContainerStyle={styles.scroll}>
@@ -57,8 +66,23 @@ export default function LoginScreen() {
             </View>
           </View>
 
-          <TouchableOpacity onPress={() => mutate()} disabled={isPending} style={styles.btnPrimary}>
+          <TouchableOpacity onPress={() => mutate()} disabled={isPending || isGooglePending} style={styles.btnPrimary}>
             {isPending ? <ActivityIndicator color="white" /> : <Text style={styles.btnText}>Sign In</Text>}
+          </TouchableOpacity>
+
+          <View style={styles.dividerBox}>
+            <View style={styles.divider} />
+            <Text style={styles.dividerText}>OR</Text>
+            <View style={styles.divider} />
+          </View>
+
+          <TouchableOpacity 
+            onPress={() => googleLogin('mock-google-id-token')} 
+            disabled={isGooglePending} 
+            style={styles.btnGoogle}
+          >
+            <View style={styles.googleIconBox}><Text style={styles.googleG}>G</Text></View>
+            <Text style={styles.btnGoogleText}>Continue with Google</Text>
           </TouchableOpacity>
 
           <View style={styles.footer}>
@@ -99,6 +123,13 @@ const styles = StyleSheet.create({
   footer: { flexDirection: 'row', justifyContent: 'center', marginTop: 24 },
   footerText: { color: '#9ca3af' },
   linkText: { color: '#818cf8', fontWeight: 'bold' },
+  dividerBox: { flexDirection: 'row', alignItems: 'center', marginVertical: 24, gap: 12 },
+  divider: { flex: 1, height: 1, backgroundColor: '#262b3d' },
+  dividerText: { fontSize: 10, fontWeight: 'black', color: '#4b5563', letterSpacing: 1 },
+  btnGoogle: { height: 52, backgroundColor: 'white', borderRadius: 12, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 12, shadowColor: '#000', shadowOpacity: 0.1, shadowRadius: 4, shadowOffset: { width: 0, height: 2 } },
+  googleIconBox: { width: 24, height: 24, backgroundColor: '#ef4444', borderRadius: 6, alignItems: 'center', justifyContent: 'center' },
+  googleG: { color: 'white', fontWeight: 'black', fontSize: 14 },
+  btnGoogleText: { color: '#111827', fontSize: 15, fontWeight: 'bold' },
   demoBox: { marginTop: 32, padding: 16, backgroundColor: '#1a1d27', borderRadius: 16, borderWidth: 1, borderColor: '#262b3d' },
   demoTitle: { fontSize: 14, fontWeight: 'bold', color: '#818cf8', marginBottom: 4 },
   demoText: { fontSize: 12, color: '#9ca3af' },

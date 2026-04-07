@@ -9,6 +9,7 @@ router.post('/register', authLimiter, authController.register);
 router.post('/login', authLimiter, authController.login);
 router.post('/refresh', authController.refresh);
 router.post('/logout', authController.logout);
+router.post('/google', authLimiter, authController.googleLogin);
 router.get('/me', authenticate, authController.me);
 
 export default router;

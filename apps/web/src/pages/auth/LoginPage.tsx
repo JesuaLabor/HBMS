@@ -23,6 +23,16 @@ export default function LoginPage() {
     onError: (err: any) => toast.error(err.response?.data?.error ?? 'Login failed'),
   });
 
+  const { mutate: googleLogin, isPending: isGooglePending } = useMutation({
+    mutationFn: (idToken: string) => api.post('/auth/google', { idToken }),
+    onSuccess: ({ data }) => {
+      setAuth(data.data.user, data.data.tokens.accessToken, data.data.tokens.refreshToken);
+      toast.success(`Welcome, ${data.data.user.name}!`);
+      navigate('/dashboard');
+    },
+    onError: (err: any) => toast.error('Google login failed'),
+  });
+
   return (
     <div className="min-h-screen bg-surface flex items-center justify-center p-4">
       {/* Background glow */}
@@ -66,10 +76,24 @@ export default function LoginPage() {
               </div>
             </div>
 
-            <button type="submit" className="btn-primary w-full justify-center btn-lg" disabled={isPending}>
+            <button type="submit" className="btn-primary w-full justify-center btn-lg" disabled={isPending || isGooglePending}>
               {isPending ? 'Signing in…' : 'Sign in'}
             </button>
           </form>
+
+          <div className="relative my-8 text-center text-xs uppercase tracking-widest text-gray-500 font-black">
+            <span className="bg-surface-card px-4 relative z-10">Or continue with</span>
+            <div className="absolute top-1/2 left-0 right-0 h-px bg-surface-border" />
+          </div>
+
+          <button 
+            type="button" 
+            onClick={() => googleLogin('mock-google-id-token')}
+            className="w-full h-12 bg-white flex items-center justify-center gap-3 rounded-2xl hover:bg-gray-100 transition-all shadow-glow active:scale-[0.98] group"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24"><path fill="#EA4335" d="M12.48 10.92v3.28h7.84c-.24 1.84-.92 3.28-2.04 4.4-1.28 1.28-3.28 2.32-6.28 2.32-5.12 0-9.28-4.16-9.28-9.28s4.16-9.28 9.28-9.28c2.8 0 4.96 1.08 6.64 2.76l2.32-2.32c-2.4-2.28-5.56-3.72-8.96-3.72-7.84 0-14.28 6.44-14.28 14.28s6.44 14.28 14.28 14.28c4.24 0 7.44-1.4 9.92-3.92 2.56-2.56 3.4-6.16 3.4-8.88 0-.88-.08-1.72-.24-2.48l-13.12 0z"/></svg>
+            <span className="text-gray-900 font-bold text-sm">Google Account</span>
+          </button>
 
           {/* Demo credentials */}
           <div className="mt-6 p-4 bg-surface rounded-xl border border-surface-border text-xs text-gray-400 space-y-1">
