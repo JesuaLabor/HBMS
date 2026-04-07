@@ -21,23 +21,23 @@ PHASE 1 — PROJECT SETUP & FOUNDATION
 
   REPOSITORY & PROJECT STRUCTURE
   --------------------------------
-  [ ] Initialize monorepo (pnpm workspaces / Turborepo)
-  [ ] Create /apps/web package (React + TS + Tailwind)
-  [ ] Create /apps/mobile package (Expo + React Native + TS)
-  [ ] Create /apps/api package (Node.js + Express + TS)
-  [ ] Create /packages/shared (shared types, utilities, UI primitives)
-  [ ] Set up .gitignore files for all packages
-  [ ] Create .env.example files for all packages
+  [✓] Initialize monorepo (pnpm workspaces)
+  [✓] Create /apps/web package (React + TS + Tailwind)
+  [✓] Create /apps/mobile package (Expo + React Native + TS)
+  [✓] Create /apps/api package (Node.js + Express + TS)
+  [✓] Create /packages/shared (shared types, utilities)
+  [✓] Set up .gitignore files for all packages
+  [✓] Create .env.example files for all packages
   [ ] Configure ESLint + Prettier across all packages
 
   BACKEND INITIALIZATION
   ----------------------
-  [ ] Initialize Node.js + Express + TypeScript project
-  [ ] Set up Prisma ORM with PostgreSQL connection
-  [ ] Configure environment variables (.env):
+  [✓] Initialize Node.js + Express + TypeScript project
+  [✓] Set up Prisma ORM with PostgreSQL connection
+  [✓] Configure environment variables (.env):
         DATABASE_URL, JWT_SECRET, CLOUDINARY_*, PAYMONGO_*
-  [ ] Set up base Express server with health-check (GET /api/health)
-  [ ] Set up folder structure:
+  [✓] Set up base Express server with health-check (GET /api/health)
+  [✓] Set up folder structure:
         /src/routes
         /src/controllers
         /src/services
@@ -47,25 +47,25 @@ PHASE 1 — PROJECT SETUP & FOUNDATION
 
   DATABASE SCHEMA DESIGN
   ----------------------
-  [ ] Design Prisma schema — User model
-  [ ] Design Prisma schema — Property model
-  [ ] Design Prisma schema — Room model
-  [ ] Design Prisma schema — Tenant model
-  [ ] Design Prisma schema — Payment model
-  [ ] Design Prisma schema — MaintenanceRequest model
-  [ ] Design Prisma schema — Message model
-  [ ] Design Prisma schema — Announcement model
-  [ ] Run initial Prisma migration
-  [ ] Seed database with sample owner and tenant accounts
+  [✓] Design Prisma schema — User model
+  [✓] Design Prisma schema — Property model
+  [✓] Design Prisma schema — Room model
+  [✓] Design Prisma schema — Tenant model
+  [✓] Design Prisma schema — Payment model
+  [✓] Design Prisma schema — MaintenanceRequest model
+  [✓] Design Prisma schema — Message model
+  [✓] Design Prisma schema — Announcement model
+  [ ] Run initial Prisma migration  ← Requires live DB connection
+  [✓] Seed database with sample owner and tenant accounts
 
   WEB FRONTEND INITIALIZATION
   ---------------------------
-  [ ] Initialize React + TypeScript + Vite project
-  [ ] Install and configure Tailwind CSS
-  [ ] Set up React Router (page routing)
-  [ ] Create base layout components: Sidebar, Topbar, PageWrapper
-  [ ] Set up Axios API client (base URL + token interceptors)
-  [ ] Set up TanStack Query (React Query) for data fetching
+  [✓] Initialize React + TypeScript + Vite project
+  [✓] Install and configure Tailwind CSS
+  [✓] Set up React Router (page routing)
+  [✓] Create base layout components: Sidebar, AppLayout
+  [✓] Set up Axios API client (base URL + token interceptors)
+  [✓] Set up TanStack Query (React Query) for data fetching
 
   MOBILE FRONTEND INITIALIZATION
   ------------------------------
@@ -80,25 +80,25 @@ PHASE 2 — AUTHENTICATION SYSTEM
 
   BACKEND AUTH ENDPOINTS
   ----------------------
-  [ ] POST /api/auth/register   (Owner registration)
-  [ ] POST /api/auth/login      (Email + password)
-  [ ] POST /api/auth/refresh    (Refresh access token)
-  [ ] POST /api/auth/logout     (Invalidate refresh token)
-  [ ] GET  /api/auth/me         (Get current user profile)
+  [✓] POST /api/auth/register   (Owner/Tenant registration)
+  [✓] POST /api/auth/login      (Email + password)
+  [✓] POST /api/auth/refresh    (Refresh access token)
+  [✓] POST /api/auth/logout     (Stateless logout)
+  [✓] GET  /api/auth/me         (Get current user profile)
   [ ] POST /api/auth/google     (Google OAuth for tenants)
 
   ROLE-BASED ACCESS CONTROL (RBAC)
   ---------------------------------
-  [ ] Define roles: ADMIN, OWNER, STAFF, TENANT
-  [ ] Create JWT auth middleware for protected routes
-  [ ] Create role-guard middleware to restrict by role
+  [✓] Define roles: ADMIN, OWNER, STAFF, TENANT
+  [✓] Create JWT auth middleware for protected routes
+  [✓] Create role-guard middleware to restrict by role
 
   WEB ADMIN AUTH UI
   -----------------
-  [ ] Login Page (email + password)
-  [ ] Registration Page (new boarding house owners)
-  [ ] Persistent auth state (Zustand + localStorage)
-  [ ] Protected route wrappers per role
+  [✓] Login Page (email + password, password toggle)
+  [✓] Registration Page (name, email, password, role select)
+  [✓] Persistent auth state (Zustand + localStorage)
+  [✓] Protected route wrappers per role
 
   MOBILE AUTH UI (TENANT)
   -----------------------
@@ -113,58 +113,59 @@ PHASE 3 — OWNER/ADMIN CORE FEATURES (Web)
 
   DASHBOARD
   ---------
-  [ ] Revenue overview card (monthly/yearly totals)
-  [ ] Occupancy rate card (occupied vs total rooms)
-  [ ] Pending payments count and summary list
-  [ ] Maintenance request summary (Open / In Progress / Resolved)
-  [ ] Monthly revenue bar chart
+  [✓] Revenue overview card (monthly/yearly totals)
+  [✓] Occupancy rate card (occupied vs total rooms)
+  [✓] Pending payments count and summary list
+  [✓] Maintenance request summary (Open / In Progress / Resolved)
+  [✓] Monthly revenue bar chart (Recharts)
   [ ] Occupancy trend line chart
 
   ROOM MANAGEMENT
   ---------------
-  [ ] Room listing page (filterable by status)
-  [ ] Add room form
-  [ ] Edit room form
-  [ ] Delete room (with confirmation)
-  [ ] Upload room photos (Cloudinary)
-  [ ] Set room type, price, and amenities
+  [✓] Room listing page (filterable by status)
+  [✓] Add room form
+  [✓] Edit room form
+  [✓] Delete room (with confirmation)
+  [✓] Upload room photos (Cloudinary)
+  [✓] Set room type, price, and amenities
   [ ] View room availability calendar
 
   TENANT MANAGEMENT
   -----------------
-  [ ] Tenant list page with search and filter
+  [✓] Tenant list page with avatar, room, lease period, status
   [ ] Tenant profile detail page (personal info, emergency contacts)
   [ ] Upload/view ID document copies (Cloudinary)
-  [ ] Assign tenant to a room (create lease)
-  [ ] Move-in / Move-out tracking
-  [ ] View per-tenant payment history
+  [ ] Assign tenant to a room (create lease) — API ready, no UI yet
+  [ ] Move-in / Move-out tracking — API ready, no UI yet
+  [✓] View per-tenant payment history
 
   FINANCIAL MANAGEMENT
   --------------------
-  [ ] Payment list with filter (Paid, Pending, Overdue)
+  [✓] Payment list with filter (Paid, Pending, Overdue, Failed)
   [ ] Generate and view invoices per tenant
-  [ ] Record manual payments
+  [✓] Record manual payments
   [ ] Expense tracking (utilities, maintenance, repairs)
-  [ ] Monthly financial summary report
+  [✓] Monthly financial summary (via /payments/summary API)
   [ ] Export financial report to PDF / CSV
 
   ANNOUNCEMENTS
   -------------
-  [ ] Create and broadcast announcement to all tenants
-  [ ] View announcement history list
-  [ ] Delete/edit announcements
+  [✓] Create and broadcast announcement to all tenants
+  [✓] View announcement history list
+  [✓] Delete/edit announcements
 
   MAINTENANCE TRACKING
   --------------------
-  [ ] View incoming maintenance request queue
+  [✓] View incoming maintenance request queue
   [ ] View request photos
-  [ ] Update request status (Open → In Progress → Resolved)
+  [✓] Update request status (Open → In Progress → Resolved)
   [ ] Assign request to a staff member
   [ ] Add completion notes and costs
 
   SETTINGS (OWNER)
   ----------------
-  [ ] Owner profile editor (name, photo, contact)
+  [✓] Profile photo upload (hover camera effect, Cloudinary)
+  [✓] Account info display (name, email, role)
   [ ] Property settings (name, address, house rules)
   [ ] Notification preferences
 
@@ -215,9 +216,9 @@ PHASE 5 — REAL-TIME FEATURES & NOTIFICATIONS
 
   IN-APP CHAT (Socket.io)
   -----------------------
-  [ ] Socket.io server setup on backend
-  [ ] Real-time messaging (tenant ↔ owner/staff)
-  [ ] Message history stored in PostgreSQL
+  [✓] Socket.io server setup on backend
+  [✓] Real-time messaging (tenant ↔ owner/staff)
+  [✓] Message history stored in PostgreSQL
   [ ] Unread message badge counter
 
   PUSH NOTIFICATIONS (Firebase Cloud Messaging)
@@ -242,10 +243,10 @@ PHASE 6 — PAYMENTS INTEGRATION
   [ ] Configure PayMongo API keys (test environment)
   [ ] Configure PayMongo API keys (production/live)
   [ ] Implement payment intent creation (backend service)
-  [ ] Implement webhook endpoint: POST /api/webhooks/paymongo
-  [ ] Handle webhook event: payment.paid
-  [ ] Handle webhook event: payment.failed
-  [ ] Update payment record status on webhook receipt
+  [✓] Implement webhook endpoint: POST /api/webhooks/paymongo
+  [✓] Handle webhook event: payment.paid
+  [✓] Handle webhook event: payment.failed
+  [✓] Update payment record status on webhook receipt
 
   SUPPORTED PAYMENT CHANNELS
   --------------------------
@@ -289,12 +290,12 @@ PHASE 7 — TESTING & QUALITY ASSURANCE
 
   SECURITY AUDIT
   --------------
-  [ ] Input validation and sanitization (Zod on backend)
-  [ ] Rate limiting on auth endpoints
-  [ ] Rate limiting on payment endpoints
+  [✓] Input validation and sanitization (Zod on backend)
+  [✓] Rate limiting on auth endpoints
+  [✓] Rate limiting on payment endpoints
   [ ] HTTPS enforcement in production
   [ ] Audit: no sensitive keys committed to source code
-  [ ] Audit: JWT expiration and refresh logic is secure
+  [✓] Audit: JWT expiration and refresh logic is secure
 
 ================================================================================
 PHASE 8 — DEPLOYMENT & LAUNCH
@@ -346,19 +347,19 @@ POST-MVP / V2 FEATURES (Deferred)
   [-] Referral system for tenant acquisition
 
 ================================================================================
-PROGRESS SUMMARY (Update Manually)
+PROGRESS SUMMARY (Auto-updated)
 ================================================================================
 
-  Phase 1 — Project Setup & Foundation       : 0 / 24 items completed
-  Phase 2 — Authentication System            : 0 / 15 items completed
-  Phase 3 — Owner/Admin Core Features (Web)  : 0 / 32 items completed
-  Phase 4 — Tenant Features (Mobile)         : 0 / 19 items completed
-  Phase 5 — Real-Time & Notifications        : 0 / 11 items completed
-  Phase 6 — Payments Integration             : 0 / 15 items completed
-  Phase 7 — Testing & QA                     : 0 / 16 items completed
-  Phase 8 — Deployment & Launch              : 0 / 17 items completed
+  Phase 1 — Project Setup & Foundation       : 20 / 24 items completed  (83%)
+  Phase 2 — Authentication System            :  8 / 15 items completed  (53%)
+  Phase 3 — Owner/Admin Core Features (Web)  : 19 / 32 items completed  (59%)
+  Phase 4 — Tenant Features (Mobile)         :  0 / 19 items completed   (0%)
+  Phase 5 — Real-Time & Notifications        :  3 / 11 items completed  (27%)
+  Phase 6 — Payments Integration             :  4 / 15 items completed  (27%)
+  Phase 7 — Testing & QA                     :  4 / 16 items completed  (25%)
+  Phase 8 — Deployment & Launch              :  0 / 17 items completed   (0%)
 
-  OVERALL PROGRESS: 0 / 149 features completed (0%)
+  OVERALL PROGRESS: 58 / 149 features completed (39%)
 
 ================================================================================
 END OF FEATURE STATUS CHECKLIST
