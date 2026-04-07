@@ -1,4 +1,5 @@
 import { Request, Response, NextFunction } from 'express';
+import { ZodError } from 'zod';
 
 export interface AppError extends Error {
   statusCode?: number;
@@ -11,8 +12,13 @@ export const errorHandler = (
   res: Response,
   _next: NextFunction
 ): void => {
-  const statusCode = err.statusCode ?? 500;
-  const message = err.isOperational ? err.message : 'Internal server error';
+  let statusCode = err.statusCode ?? 500;
+  let message = err.isOperational ? err.message : 'Internal server error';
+
+  if (err instanceof ZodError) {
+    statusCode = 400;
+    message = err.errors.map(e => `${e.path.join('.')}: ${e.message}`).join(', ');
+  }
 
   if (process.env.NODE_ENV !== 'production') {
     console.error(`[ERROR] ${err.stack}`);

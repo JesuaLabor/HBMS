@@ -9,12 +9,16 @@ export class ReceiptService {
     const payment = await prisma.payment.findUnique({
       where: { id: paymentId },
       include: { 
-        tenant: { include: { user: { select: { name: true, email: true } } } },
-        room: { select: { roomNumber: true } }
+        tenant: { 
+          include: { 
+            user: { select: { name: true, email: true } },
+            room: { select: { roomNumber: true } }
+          }
+        }
       }
     });
 
-    if (!payment) throw new Error('Payment not found');
+    if (!payment || !payment.tenant) throw new Error('Payment not found');
 
     const doc = new PDFDocument({ margin: 50 });
     const stream = new PassThrough();
@@ -33,7 +37,7 @@ export class ReceiptService {
     doc.moveDown();
 
     doc.font('Helvetica-Bold').text('Property Details:');
-    doc.font('Helvetica').text(`Room: ${payment.room.roomNumber}`);
+    doc.font('Helvetica').text(`Room: ${payment.tenant.room.roomNumber}`);
     doc.moveDown(2);
 
     // Table Header
@@ -51,7 +55,7 @@ export class ReceiptService {
     doc.font('Helvetica').fontSize(10);
     doc.text('Monthly Rent Payment', 50, rowTop);
     doc.text(new Date(payment.paidAt || payment.createdAt).toLocaleDateString(), 250, rowTop);
-    doc.text(payment.method, 350, rowTop);
+    doc.text(String(payment.method ?? 'MANUAL'), 350, rowTop);
     doc.text(`PHP ${payment.amount.toLocaleString()}`, 450, rowTop, { align: 'right' });
 
     doc.moveDown(5);
