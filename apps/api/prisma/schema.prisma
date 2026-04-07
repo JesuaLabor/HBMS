@@ -63,6 +63,7 @@ model User {
   role         Role     @default(TENANT)
   profilePhoto String?
   fcmToken     String?
+  notificationPrefs Json?    @default("{\"payments\": true, \"maintenance\": true, \"messages\": true, \"announcements\": true}")
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 

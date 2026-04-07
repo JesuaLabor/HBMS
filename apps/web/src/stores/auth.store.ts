@@ -7,6 +7,7 @@ interface AuthUser {
   email: string;
   role: 'ADMIN' | 'OWNER' | 'STAFF' | 'TENANT';
   profilePhoto?: string;
+  notificationPrefs?: any;
 }
 
 interface AuthState {

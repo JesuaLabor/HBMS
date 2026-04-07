@@ -64,4 +64,19 @@ router.patch('/:id/fcm', authenticate, async (req: Request, res: Response): Prom
   res.json({ success: true, data: user });
 });
 
+// PATCH /api/users/:id/prefs — update notification preferences
+router.patch('/:id/prefs', authenticate, async (req: Request, res: Response): Promise<void> => {
+  const { id } = req.params;
+  const { notificationPrefs } = req.body;
+  if (req.user!.id !== id && req.user!.role !== 'ADMIN') {
+    res.status(403).json({ success: false, error: 'Forbidden' }); return;
+  }
+  const user = await prisma.user.update({
+    where: { id },
+    data: { notificationPrefs },
+    select: { id: true, notificationPrefs: true },
+  });
+  res.json({ success: true, data: user });
+});
+
 export default router;

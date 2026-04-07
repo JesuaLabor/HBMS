@@ -3,6 +3,7 @@ import { authenticate, authorize, AuthRequest } from '../middleware/auth.middlew
 import { prisma } from '../config/prisma';
 import { paymentLimiter } from '../middleware/rateLimiter';
 import { PaymongoService } from '../services/paymongo.service';
+import { InvoiceService } from '../services/invoice.service';
 import { z } from 'zod';
 
 const router = Router();
@@ -105,6 +106,16 @@ router.get('/summary', authenticate, authorize('OWNER', 'ADMIN'), async (_req, r
       overdueCount,
     },
   });
+});
+
+// GET /api/payments/:id/invoice — generate and view invoice
+router.get('/:id/invoice', authenticate, async (req: AuthRequest, res: Response) => {
+  try {
+    const url = await InvoiceService.generate(req.params.id);
+    res.json({ success: true, data: { url } });
+  } catch (error: any) {
+    res.status(500).json({ success: false, error: error.message });
+  }
 });
 
 export default router;

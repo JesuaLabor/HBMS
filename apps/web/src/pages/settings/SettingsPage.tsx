@@ -12,6 +12,12 @@ export default function SettingsPage() {
   const [preview, setPreview] = useState<string | null>(null);
   const [propForm, setPropForm] = useState({ name: '', address: '', description: '' });
   const [editingProp, setEditingProp] = useState<any>(null);
+  const [prefs, setPrefs] = useState<any>(user?.notificationPrefs || {
+    payments: true,
+    maintenance: true,
+    messages: true,
+    announcements: true
+  });
 
   const { data: properties = [] } = useQuery({
     queryKey: ['properties'],
@@ -46,6 +52,21 @@ export default function SettingsPage() {
     },
     onError: (e: any) => toast.error(e.response?.data?.error ?? 'Error saving property'),
   });
+
+  const savePrefs = useMutation({
+    mutationFn: (newPrefs: any) => api.patch(`/users/${user?.id}/prefs`, { notificationPrefs: newPrefs }),
+    onSuccess: () => {
+      setUser({ ...user!, notificationPrefs: prefs });
+      toast.success('Preferences updated!');
+    },
+    onError: (e: any) => toast.error(e.response?.data?.error ?? 'Update failed'),
+  });
+
+  const togglePref = (key: string) => {
+    const newPrefs = { ...prefs, [key]: !prefs[key] };
+    setPrefs(newPrefs);
+    savePrefs.mutate(newPrefs);
+  };
 
   const handleFile = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -115,6 +136,32 @@ export default function SettingsPage() {
             </div>
           </div>
           <p className="text-xs text-gray-500 mt-4">Contact support to update your account details.</p>
+        </div>
+
+        {/* Notification Preferences */}
+        <div className="card p-6">
+          <h2 className="font-semibold text-white mb-4">Notification Preferences</h2>
+          <div className="space-y-3">
+            {[
+              { key: 'payments', label: 'Payment Reminders', desc: 'Alerts for due dates and successful payments.' },
+              { key: 'maintenance', label: 'Maintenance Updates', desc: 'Status changes on your submitted requests.' },
+              { key: 'messages', label: 'Direct Messages', desc: 'Real-time alerts for new chat messages.' },
+              { key: 'announcements', label: 'Property Announcements', desc: 'Broad broadcasts from the landlord.' },
+            ].map((p) => (
+              <div key={p.key} className="flex items-center justify-between p-4 rounded-2xl bg-surface-card border border-surface-border group hover:border-primary-500/30 transition-all">
+                <div className="flex-1">
+                  <p className="text-sm font-bold text-white group-hover:text-primary-400 transition-colors">{p.label}</p>
+                  <p className="text-[10px] text-gray-500 font-medium">{p.desc}</p>
+                </div>
+                <button
+                  onClick={() => togglePref(p.key)}
+                  className={`w-10 h-5 rounded-full relative transition-colors duration-200 focus:outline-none ${prefs[p.key] ? 'bg-primary-600' : 'bg-gray-700'}`}
+                >
+                  <div className={`w-3.5 h-3.5 bg-white rounded-full absolute top-0.75 transition-all duration-200 ${prefs[p.key] ? 'left-5.5' : 'left-0.75'}`} />
+                </button>
+              </div>
+            ))}
+          </div>
         </div>
 
         {/* Property Settings — only for OWNER/ADMIN */}

@@ -143,7 +143,7 @@ PHASE 3 — OWNER/ADMIN CORE FEATURES (Web)
   FINANCIAL MANAGEMENT
   --------------------
   [✓] Payment list with filter (Paid, Pending, Overdue, Failed)
-  [ ] Generate and view invoices per tenant
+  [✓] Generate and view invoices per tenant (PDF via Cloudinary)
   [✓] Record manual payments
   [✓] Expense tracking (utilities, maintenance, repairs)
   [✓] Monthly financial summary (via /payments/summary API)
@@ -168,7 +168,7 @@ PHASE 3 — OWNER/ADMIN CORE FEATURES (Web)
   [✓] Profile photo upload (hover camera effect, Cloudinary)
   [✓] Account info display (name, email, role)
   [✓] Property settings (name, address, house rules)
-  [ ] Notification preferences
+  [✓] Notification preferences (Payments, Maintenance, Messages, Announcements)
 
 ================================================================================
 PHASE 4 — TENANT/BOARDER CORE FEATURES (Mobile)
@@ -353,14 +353,14 @@ PROGRESS SUMMARY (Auto-updated)
 
   Phase 1 — Project Setup & Foundation       : 21 / 24 items completed  (87%)
   Phase 2 — Authentication System            : 14 / 15 items completed  (93%)
-  Phase 3 — Owner/Admin Core Features (Web)  : 30 / 32 items completed  (93%)
+  Phase 3 — Owner/Admin Core Features (Web)  : 32 / 32 items completed (100%)
   Phase 4 — Tenant Features (Mobile)         : 19 / 19 items completed (100%)
   Phase 5 — Real-Time & Notifications        : 11 / 11 items completed (100%)
   Phase 6 — Payments Integration             : 14 / 15 items completed  (93%)
   Phase 7 — Testing & QA                     :  9 / 16 items completed  (56%)
   Phase 8 — Deployment & Launch              :  0 / 17 items completed   (0%)
 
-  OVERALL PROGRESS: 128 / 149 features completed (85%)
+  OVERALL PROGRESS: 130 / 149 features completed (87%)
 
 ================================================================================
 END OF FEATURE STATUS CHECKLIST
