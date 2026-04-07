@@ -1,0 +1,18 @@
+{
+  "name": "hbms",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Boarding House Management System - Monorepo",
+  "scripts": {
+    "dev:api": "pnpm --filter @hbms/api dev",
+    "dev:web": "pnpm --filter @hbms/web dev",
+    "dev": "pnpm -r --parallel --filter !@hbms/mobile dev",
+    "build": "pnpm -r build",
+    "lint": "pnpm -r lint",
+    "format": "pnpm -r format"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  }
+}
