@@ -4,17 +4,23 @@ import { env } from '../config/env';
 import { prisma } from '../config/prisma';
 import { Role } from '@prisma/client';
 
-export interface AuthRequest extends Request {
-  user?: {
-    id: string;
-    email: string;
-    role: Role;
-    name: string;
-  };
+declare global {
+  namespace Express {
+    interface Request {
+      user?: {
+        id: string;
+        email: string;
+        role: Role;
+        name: string;
+      };
+    }
+  }
 }
 
+export type AuthRequest = Request;
+
 export const authenticate = async (
-  req: AuthRequest,
+  req: Request,
   res: Response,
   next: NextFunction
 ): Promise<void> => {
@@ -49,7 +55,7 @@ export const authenticate = async (
 };
 
 export const authorize = (...roles: Role[]) => {
-  return (req: AuthRequest, res: Response, next: NextFunction): void => {
+  return (req: Request, res: Response, next: NextFunction): void => {
     if (!req.user) {
       res.status(401).json({ success: false, error: 'Not authenticated' });
       return;

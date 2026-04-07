@@ -113,7 +113,7 @@ const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#0f1117' },
   scroll: { padding: 24 },
   title: { fontSize: 24, fontWeight: 'bold', color: 'white', marginBottom: 24 },
-  convCard: { flexDirection: 'row', gap: 16, padding: 12, backgroundColor: '#1a1d27', borderRadius: 20, marginBottom: 12, borderWeight: 1, borderColor: '#262b3d' },
+  convCard: { flexDirection: 'row', gap: 16, padding: 12, backgroundColor: '#1a1d27', borderRadius: 20, marginBottom: 12, borderWidth: 1, borderColor: '#262b3d' },
   avatar: { width: 52, height: 52, borderRadius: 26, backgroundColor: '#6366f1', alignItems: 'center', justifyContent: 'center' },
   avatarImg: { width: '100%', height: '100%', borderRadius: 26 },
   avatarTxt: { color: 'white', fontWeight: 'bold' },

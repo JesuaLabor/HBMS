@@ -9,6 +9,7 @@ import { Server as SocketServer } from 'socket.io';
 import { env } from './config/env';
 import { errorHandler } from './middleware/errorHandler';
 import { initSocket } from './socket';
+import { initScheduler } from './services/scheduler.service';
 
 // ── Routes ────────────────────────────────────────────────────────────────────
 import authRoutes from './routes/auth.routes';
@@ -71,6 +72,9 @@ httpServer.listen(env.PORT, () => {
   console.log(`\n🚀 HBMS API running on http://localhost:${env.PORT}`);
   console.log(`📡 Socket.io ready`);
   console.log(`🌍 Environment: ${env.NODE_ENV}\n`);
+  
+  // Initialize cron jobs
+  initScheduler();
 });
 
 export { app, io };

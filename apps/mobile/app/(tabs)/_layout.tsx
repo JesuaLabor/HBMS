@@ -1,5 +1,5 @@
 import { Tabs } from 'expo-router';
-import { Home, CreditCard, Wrench, MessageSquare, Settings as SettingsIcon } from 'lucide-react-native';
+import { Home, CreditCard, Compass, MessageSquare, Settings as SettingsIcon } from 'lucide-react-native';
 
 export default function TabLayout() {
   return (
@@ -28,10 +28,10 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
-        name="maintenance"
+        name="discovery"
         options={{
-          title: 'Issue',
-          tabBarIcon: ({ color }) => <Wrench color={color} size={22} />,
+          title: 'Discover',
+          tabBarIcon: ({ color }) => <Compass color={color} size={22} />,
         }}
       />
       <Tabs.Screen

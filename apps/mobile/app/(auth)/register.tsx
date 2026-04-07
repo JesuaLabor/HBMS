@@ -76,7 +76,7 @@ const styles = StyleSheet.create({
   logoBox: { width: 56, height: 56, backgroundColor: '#6366f1', borderRadius: 14, alignItems: 'center', justifyContent: 'center', marginBottom: 16 },
   title: { fontSize: 24, fontWeight: 'bold', color: 'white', marginBottom: 4 },
   subtitle: { fontSize: 16, color: '#9ca3af' },
-  form: { backgroundColor: '#1a1d27', padding: 24, borderRadius: 24, borderWeight: 1, borderColor: '#262b3d' },
+  form: { backgroundColor: '#1a1d27', padding: 24, borderRadius: 24, borderWidth: 1, borderColor: '#262b3d' },
   inputWrap: { marginBottom: 16, gap: 8 },
   label: { fontSize: 14, fontWeight: '500', color: '#d1d5db' },
   inputContainer: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#0f1117', borderRadius: 12, borderWidth: 1, borderColor: '#262b3d' },

@@ -1,10 +1,8 @@
-import { Router } from 'express';
+import { Router, Request, Response } from 'express';
 import { authenticate, authorize } from '../middleware/auth.middleware';
 import { upload } from '../middleware/upload.middleware';
 import { prisma } from '../config/prisma';
 import { cloudinary } from '../config/cloudinary';
-import { AuthRequest } from '../middleware/auth.middleware';
-import { Response } from 'express';
 
 const router = Router();
 
@@ -18,7 +16,7 @@ router.get('/', authenticate, authorize('ADMIN'), async (_req, res: Response) =>
 });
 
 // GET /api/users/:id — admin or self
-router.get('/:id', authenticate, async (req: AuthRequest, res: Response): Promise<void> => {
+router.get('/:id', authenticate, async (req: Request, res: Response): Promise<void> => {
   const { id } = req.params;
   if (req.user!.role !== 'ADMIN' && req.user!.id !== id) {
     res.status(403).json({ success: false, error: 'Forbidden' });
@@ -33,7 +31,7 @@ router.get('/:id', authenticate, async (req: AuthRequest, res: Response): Promis
 });
 
 // PATCH /api/users/:id/photo — upload profile photo
-router.patch('/:id/photo', authenticate, upload.single('photo'), async (req: AuthRequest, res: Response): Promise<void> => {
+router.patch('/:id/photo', authenticate, upload.single('photo'), async (req: Request, res: Response): Promise<void> => {
   if (req.user!.id !== req.params.id && req.user!.role !== 'ADMIN') {
     res.status(403).json({ success: false, error: 'Forbidden' }); return;
   }
@@ -47,6 +45,21 @@ router.patch('/:id/photo', authenticate, upload.single('photo'), async (req: Aut
     where: { id: req.params.id },
     data: { profilePhoto: result.secure_url },
     select: { id: true, profilePhoto: true },
+  });
+  res.json({ success: true, data: user });
+});
+
+// PATCH /api/users/:id/fcm — update FCM token
+router.patch('/:id/fcm', authenticate, async (req: Request, res: Response): Promise<void> => {
+  const { id } = req.params;
+  const { fcmToken } = req.body;
+  if (req.user!.id !== id && req.user!.role !== 'ADMIN') {
+    res.status(403).json({ success: false, error: 'Forbidden' }); return;
+  }
+  const user = await prisma.user.update({
+    where: { id },
+    data: { fcmToken },
+    select: { id: true, fcmToken: true },
   });
   res.json({ success: true, data: user });
 });

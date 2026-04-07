@@ -60,7 +60,7 @@ const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#0f1117' },
   scroll: { padding: 24, gap: 12 },
   title: { fontSize: 20, fontWeight: 'bold', color: 'white', marginBottom: 8 },
-  paymentCard: { backgroundColor: '#1a1d27', padding: 16, borderRadius: 20, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', borderWeight: 1, borderColor: '#262b3d' },
+  paymentCard: { backgroundColor: '#1a1d27', padding: 16, borderRadius: 20, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', borderWidth: 1, borderColor: '#262b3d' },
   cardInfo: { gap: 4 },
   amount: { fontSize: 18, fontWeight: 'bold', color: 'white' },
   dateRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },

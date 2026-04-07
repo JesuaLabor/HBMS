@@ -175,9 +175,9 @@ PHASE 4 — TENANT/BOARDER CORE FEATURES (Mobile)
 
   ROOM DISCOVERY
   --------------
-  [ ] Browse available rooms by property/location
+  [✓] Browse available rooms by property/location
   [ ] Room detail page (photos, price, amenities, house rules)
-  [ ] Search and filter rooms
+  [✓] Search and filter rooms
   [-] Virtual room tour / 360-degree view (Deferred to V2)
   [-] Tenant reviews and ratings (Deferred to V2)
 
@@ -223,8 +223,8 @@ PHASE 5 — REAL-TIME FEATURES & NOTIFICATIONS
 
   PUSH NOTIFICATIONS (Firebase Cloud Messaging)
   ---------------------------------------------
-  [ ] FCM project setup and credentials configured
-  [ ] Payment due reminders (scheduled/automated)
+  [✓] FCM backend service implemented
+  [✓] Payment due reminders (scheduled via cron)
   [ ] Maintenance request status update notifications
   [ ] New announcement notifications
   [ ] New message received notifications
@@ -353,13 +353,13 @@ PROGRESS SUMMARY (Auto-updated)
   Phase 1 — Project Setup & Foundation       : 21 / 24 items completed  (87%)
   Phase 2 — Authentication System            :  9 / 15 items completed  (60%)
   Phase 3 — Owner/Admin Core Features (Web)  : 27 / 32 items completed  (84%)
-  Phase 4 — Tenant Features (Mobile)         :  9 / 19 items completed  (47%)
-  Phase 5 — Real-Time & Notifications        :  3 / 11 items completed  (27%)
+  Phase 4 — Tenant Features (Mobile)         : 11 / 19 items completed  (57%)
+  Phase 5 — Real-Time & Notifications        :  5 / 11 items completed  (45%)
   Phase 6 — Payments Integration             :  4 / 15 items completed  (27%)
   Phase 7 — Testing & QA                     :  4 / 16 items completed  (25%)
   Phase 8 — Deployment & Launch              :  0 / 17 items completed   (0%)
 
-  OVERALL PROGRESS: 77 / 149 features completed (51%)
+  OVERALL PROGRESS: 81 / 149 features completed (54%)
 
 ================================================================================
 END OF FEATURE STATUS CHECKLIST

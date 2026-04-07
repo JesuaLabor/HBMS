@@ -87,10 +87,10 @@ const styles = StyleSheet.create({
   roleText: { color: '#818cf8', fontSize: 12, fontWeight: 'bold', textTransform: 'uppercase' },
   section: { marginBottom: 32, gap: 8 },
   sectionLabel: { fontSize: 12, fontWeight: 'bold', color: '#4b5563', textTransform: 'uppercase', letterSpacing: 1, marginBottom: 8, paddingLeft: 12 },
-  row: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', backgroundColor: '#1a1d27', padding: 16, borderRadius: 20, borderWeight: 1, borderColor: '#262b3d' },
+  row: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', backgroundColor: '#1a1d27', padding: 16, borderRadius: 20, borderWidth: 1, borderColor: '#262b3d' },
   rowLead: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   rowText: { color: 'white', fontSize: 16, fontWeight: '500' },
-  logoutRow: { marginTop: 8, borderWeight: 1, borderColor: '#ef444430', backgroundColor: '#ef444408' },
+  logoutRow: { marginTop: 8, borderWidth: 1, borderColor: '#ef444430', backgroundColor: '#ef444408' },
   logoutText: { color: '#ef4444' },
   version: { textAlign: 'center', color: '#374151', fontSize: 12, marginTop: 24 },
 });

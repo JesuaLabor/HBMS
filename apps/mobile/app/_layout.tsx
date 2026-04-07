@@ -2,7 +2,8 @@ import { useEffect } from 'react';
 import { Stack, useRouter, useSegments } from 'expo-router';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { useAuthStore } from '../src/stores/auth.store';
-import { View, ActivityIndicator, StyleSheet } from 'react-native';
+import { View, ActivityIndicator, StyleSheet, Platform } from 'react-native';
+import { registerForPushNotificationsAsync, updateFcmTokenOnBackend } from '../src/lib/notifications';
 
 const queryClient = new QueryClient();
 
@@ -22,7 +23,13 @@ export default function RootLayout() {
       // Redirect to dashboard if logged in but trying to access login/register
       router.replace('/(tabs)');
     }
-  }, [accessToken, segments]);
+
+    if (accessToken && user) {
+      registerForPushNotificationsAsync().then(token => {
+        if (token) updateFcmTokenOnBackend(user.id, token);
+      });
+    }
+  }, [accessToken, segments, user]);
 
   return (
     <QueryClientProvider client={queryClient}>

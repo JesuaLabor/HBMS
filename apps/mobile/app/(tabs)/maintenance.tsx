@@ -100,7 +100,7 @@ const styles = StyleSheet.create({
   title: { fontSize: 24, fontWeight: 'bold', color: 'white' },
   addBtn: { backgroundColor: '#6366f1', flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 16, paddingVertical: 10, borderRadius: 12 },
   addBtnText: { color: 'white', fontWeight: 'bold', fontSize: 14 },
-  itemCard: { backgroundColor: '#1a1d27', padding: 16, borderRadius: 20, marginBottom: 12, borderWeight: 1, borderColor: '#262b3d' },
+  itemCard: { backgroundColor: '#1a1d27', padding: 16, borderRadius: 20, marginBottom: 12, borderWidth: 1, borderColor: '#262b3d' },
   itemHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 },
   itemTitle: { fontSize: 16, fontWeight: 'bold', color: 'white' },
   itemDesc: { fontSize: 14, color: '#9ca3af', marginBottom: 12 },
