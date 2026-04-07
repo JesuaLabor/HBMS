@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { View, Text, TextInput, TouchableOpacity, StyleSheet, ActivityIndicator, Alert, ScrollView, Platform } from 'react-native';
+import { View, Text, TextInput, TouchableOpacity, StyleSheet, ActivityIndicator, Alert, ScrollView, Platform, Image } from 'react-native';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Wrench, Plus, ChevronRight, X, AlertCircle } from 'lucide-react-native';
-import { api } from '../src/lib/api';
+import { Wrench, Plus, ChevronRight, X, AlertCircle, Camera } from 'lucide-react-native';
+import { api } from '../../src/lib/api';
+import * as ImagePicker from 'expo-image-picker';
 
 const STATUS_COLOR: Record<string, string> = {
   OPEN:        '#ef4444',
@@ -14,6 +15,16 @@ export default function MaintenanceScreen() {
   const qc = useQueryClient();
   const [showNew, setShowNew] = useState(false);
   const [form, setForm] = useState({ title: '', description: '' });
+  const [images, setImages] = useState<ImagePicker.ImagePickerAsset[]>([]);
+
+  const pickImage = async () => {
+    const result = await ImagePicker.launchImageLibraryAsync({
+      mediaTypes: ImagePicker.MediaTypeOptions.Images,
+      allowsMultipleSelection: true,
+      quality: 0.8,
+    });
+    if (!result.canceled) setImages(prev => [...prev, ...result.assets].slice(0, 5));
+  };
 
   const { data: requests = [], isLoading } = useQuery({
     queryKey: ['maintenance/tenant'],
@@ -21,11 +32,29 @@ export default function MaintenanceScreen() {
   });
 
   const { mutate, isPending } = useMutation({
-    mutationFn: () => api.post('/maintenance', form),
+    mutationFn: () => {
+      const formData = new FormData();
+      formData.append('title', form.title);
+      formData.append('description', form.description);
+      formData.append('roomId', 'dummy-room-id');
+      
+      images.forEach((img, index) => {
+        formData.append('photos', {
+          uri: img.uri,
+          name: `photo-${index}.jpg`,
+          type: 'image/jpeg',
+        } as any);
+      });
+
+      return api.post('/maintenance', formData, {
+        headers: { 'Content-Type': 'multipart/form-data' },
+      });
+    },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['maintenance/tenant'] });
       setShowNew(false);
       setForm({ title: '', description: '' });
+      setImages([]);
       Alert.alert('Success', 'Maintenance request submitted.');
     },
     onError: (err: any) => Alert.alert('Error', err.response?.data?.error ?? 'Failed to submit request'),
@@ -63,7 +92,6 @@ export default function MaintenanceScreen() {
         )}
       </ScrollView>
 
-      {/* New Request Modal Mockup */}
       {showNew && (
         <View style={styles.modalOverlay}>
           <View style={styles.modal}>
@@ -80,6 +108,23 @@ export default function MaintenanceScreen() {
               <View style={styles.inputWrap}>
                 <Text style={styles.label}>Description</Text>
                 <TextInput value={form.description} onChangeText={(t) => setForm(f => ({ ...f, description: t }))} placeholder="Describe the issue in detail…" placeholderTextColor="#6b7280" multiline numberOfLines={4} textAlignVertical="top" style={[styles.input, styles.textArea]} />
+              </View>
+
+              <View style={styles.imageSection}>
+                <Text style={styles.label}>Photos ({images.length}/5)</Text>
+                <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.imageRow}>
+                  <TouchableOpacity onPress={pickImage} style={styles.pickBtn}>
+                    <Camera color="#6366f1" size={24} />
+                  </TouchableOpacity>
+                  {images.map((img, idx) => (
+                    <View key={idx} style={styles.imageWrap}>
+                      <Image source={{ uri: img.uri }} style={styles.preview} />
+                      <TouchableOpacity onPress={() => setImages(prev => prev.filter((_, i) => i !== idx))} style={styles.removeBtn}>
+                        <X color="white" size={12} />
+                      </TouchableOpacity>
+                    </View>
+                  ))}
+                </ScrollView>
               </View>
 
               <TouchableOpacity onPress={() => mutate()} disabled={isPending} style={styles.submitBtn}>
@@ -118,6 +163,12 @@ const styles = StyleSheet.create({
   label: { fontSize: 14, fontWeight: '500', color: '#d1d5db' },
   input: { backgroundColor: '#0f1117', borderRadius: 12, borderWidth: 1, borderColor: '#262b3d', padding: 12, color: 'white', fontSize: 16 },
   textArea: { height: 100 },
+  imageSection: { gap: 12 },
+  imageRow: { flexDirection: 'row', gap: 12 },
+  pickBtn: { width: 80, height: 80, backgroundColor: '#0f1117', borderRadius: 12, borderWidth: 1, borderColor: '#262b3d', borderStyle: 'dashed', alignItems: 'center', justifyContent: 'center' },
+  imageWrap: { position: 'relative' },
+  preview: { width: 80, height: 80, borderRadius: 12 },
+  removeBtn: { position: 'absolute', top: -6, right: -6, backgroundColor: '#ef4444', width: 20, height: 20, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
   submitBtn: { height: 52, backgroundColor: '#6366f1', borderRadius: 12, alignItems: 'center', justifyContent: 'center', marginTop: 8 },
   submitBtnText: { color: 'white', fontSize: 16, fontWeight: 'bold' },
 });
