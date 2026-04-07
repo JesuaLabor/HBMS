@@ -55,7 +55,12 @@ router.post('/', authenticate, authorize('TENANT'), upload.array('photos', 5), a
 
   const request = await prisma.maintenanceRequest.create({
     data: { tenantId: tenant.id, roomId: data.roomId, title: data.title, description: data.description, photos: photoUrls },
+    include: { tenant: { include: { user: { select: { name: true } } } }, room: { select: { id: true, roomNumber: true, propertyId: true } } },
   });
+
+  // Real-time Emit to Owner dashboard (property room)
+  req.app.get('io')?.to(`property:${request.room.propertyId}`).emit('maintenance:new', request);
+
   res.status(201).json({ success: true, data: request });
 });
 
@@ -71,8 +76,14 @@ router.patch('/:id', authenticate, authorize('OWNER', 'ADMIN', 'STAFF'), async (
   const updated = await prisma.maintenanceRequest.update({ 
     where: { id: req.params.id }, 
     data,
-    include: { tenant: { select: { userId: true } } }
+    include: { 
+      tenant: { select: { userId: true, user: { select: { name: true } } } },
+      room: { select: { id: true, roomNumber: true, propertyId: true } }
+    }
   });
+
+  // Real-time Emit to Owner dashboard (property room)
+  req.app.get('io')?.to(`property:${updated.room.propertyId}`).emit('maintenance:update', updated);
 
   if (data.status) {
     await NotificationService.sendToUser(

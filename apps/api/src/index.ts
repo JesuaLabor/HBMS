@@ -31,6 +31,7 @@ const io = new SocketServer(httpServer, {
   cors: { origin: env.CORS_ORIGIN, credentials: true },
 });
 initSocket(io);
+app.set('io', io);
 
 // ── Core Middleware ────────────────────────────────────────────────────────────
 app.use(helmet());

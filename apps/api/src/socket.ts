@@ -27,6 +27,18 @@ export const initSocket = (io: Server) => {
     // Join personal room for direct messages
     socket.join(`user:${userId}`);
 
+    // JOIN PROPERTY ROOMS based on context (owner case)
+    socket.on('property:join', ({ propertyId }: { propertyId: string }) => {
+      if (socket.data.role === 'OWNER' || socket.data.role === 'ADMIN') {
+        socket.join(`property:${propertyId}`);
+        console.log(`🏠 ${userId} joined Property Room: ${propertyId}`);
+      }
+    });
+
+    socket.on('property:leave', ({ propertyId }: { propertyId: string }) => {
+      socket.leave(`property:${propertyId}`);
+    });
+
     // ── Send Message ──────────────────────────────────────────────────────────
     socket.on('message:send', async ({ receiverId, content }: { receiverId: string; content: string }) => {
       if (!content?.trim() || !receiverId) return;
