@@ -2,6 +2,7 @@ import { Router, Request, Response } from 'express';
 import { prisma } from '../config/prisma';
 import { env } from '../config/env';
 import crypto from 'crypto';
+import { ReceiptService } from '../services/receipt.service';
 
 const router = Router();
 
@@ -35,6 +36,12 @@ router.post('/paymongo', async (req: Request, res: Response): Promise<void> => {
         where: { paymongoId },
         data: { status: 'PAID', paidAt: new Date() },
       });
+
+      // Find the specific payment to trigger receipt
+      const p = await prisma.payment.findFirst({ where: { paymongoId } });
+      if (p) {
+        ReceiptService.generateAndUpload(p.id).catch(console.error);
+      }
     }
   }
 
