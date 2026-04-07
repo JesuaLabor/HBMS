@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { View, Text, ScrollView, StyleSheet, Image, TouchableOpacity, TextInput } from 'react-native';
 import { useQuery } from '@tanstack/react-query';
 import { Search, MapPin, BedDouble, Filter, ChevronRight, Star } from 'lucide-react-native';
-import { api } from '../../src/lib/api';
+import { api } from '../src/lib/api';
 
 export default function DiscoveryScreen() {
   const [search, setSearch] = useState('');

@@ -1,7 +1,7 @@
 import { View, Text, ScrollView, StyleSheet, TouchableOpacity, RefreshControl } from 'react-native';
 import { useQuery } from '@tanstack/react-query';
 import { CreditCard, Calendar, CheckCircle2, Clock, AlertCircle } from 'lucide-react-native';
-import { api } from '../../src/lib/api';
+import { api } from '../src/lib/api';
 import { useRouter } from 'expo-router';
 
 const STATUS_CONFIG: Record<string, any> = {

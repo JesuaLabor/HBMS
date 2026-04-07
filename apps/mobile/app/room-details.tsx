@@ -2,7 +2,7 @@ import { View, Text, ScrollView, StyleSheet, Image, TouchableOpacity, Dimensions
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useQuery } from '@tanstack/react-query';
 import { BedDouble, Bath, Wifi, LucideIcon, MapPin, ChevronLeft, ShieldCheck, Zap, HandHeart } from 'lucide-react-native';
-import { api } from '../../src/lib/api';
+import { api } from '../src/lib/api';
 
 const { width } = Dimensions.get('window');
 

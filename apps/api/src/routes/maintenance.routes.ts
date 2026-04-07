@@ -1,10 +1,11 @@
-import { Router, Response } from 'express';
+import { Router, Response, Request } from 'express';
 import { authenticate, authorize, AuthRequest } from '../middleware/auth.middleware';
 import { upload } from '../middleware/upload.middleware';
 import { prisma } from '../config/prisma';
 import { cloudinary } from '../config/cloudinary';
 import { z } from 'zod';
 import { MaintenanceStatus } from '@prisma/client';
+import { NotificationService } from '../services/notification.service';
 
 const router = Router();
 
@@ -59,7 +60,7 @@ router.post('/', authenticate, authorize('TENANT'), upload.array('photos', 5), a
 });
 
 // PATCH /api/maintenance/:id — owner updates status
-router.patch('/:id', authenticate, authorize('OWNER', 'ADMIN', 'STAFF'), async (req, res: Response) => {
+router.patch('/:id', authenticate, authorize('OWNER', 'ADMIN', 'STAFF'), async (req: Request, res: Response) => {
   const updateSchema = z.object({
     status: z.enum(['OPEN', 'IN_PROGRESS', 'RESOLVED']).optional(),
     assignedTo: z.string().optional(),
@@ -67,7 +68,21 @@ router.patch('/:id', authenticate, authorize('OWNER', 'ADMIN', 'STAFF'), async (
     cost: z.number().optional(),
   });
   const data = updateSchema.parse(req.body);
-  const updated = await prisma.maintenanceRequest.update({ where: { id: req.params.id }, data });
+  const updated = await prisma.maintenanceRequest.update({ 
+    where: { id: req.params.id }, 
+    data,
+    include: { tenant: { select: { userId: true } } }
+  });
+
+  if (data.status) {
+    await NotificationService.sendToUser(
+      updated.tenant.userId,
+      `Maintenance Update: ${updated.title}`,
+      `Status changed to ${data.status}. ${data.resolutionNote || ''}`,
+      { type: 'MAINTENANCE', id: updated.id, status: data.status }
+    );
+  }
+
   res.json({ success: true, data: updated });
 });
 

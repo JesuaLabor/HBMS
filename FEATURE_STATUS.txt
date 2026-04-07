@@ -219,15 +219,15 @@ PHASE 5 — REAL-TIME FEATURES & NOTIFICATIONS
   [✓] Socket.io server setup on backend
   [✓] Real-time messaging (tenant ↔ owner/staff)
   [✓] Message history stored in PostgreSQL
-  [ ] Unread message badge counter
+  [✓] Unread message badge counter (Backend logic)
 
   PUSH NOTIFICATIONS (Firebase Cloud Messaging)
   ---------------------------------------------
   [✓] FCM backend service implemented
   [✓] Payment due reminders (scheduled via cron)
-  [ ] Maintenance request status update notifications
-  [ ] New announcement notifications
-  [ ] New message received notifications
+  [✓] Maintenance request status update notifications
+  [✓] New announcement notifications
+  [✓] New message received notifications
 
   REAL-TIME DASHBOARD (Owner)
   ---------------------------
@@ -354,12 +354,12 @@ PROGRESS SUMMARY (Auto-updated)
   Phase 2 — Authentication System            :  9 / 15 items completed  (60%)
   Phase 3 — Owner/Admin Core Features (Web)  : 27 / 32 items completed  (84%)
   Phase 4 — Tenant Features (Mobile)         : 16 / 19 items completed  (84%)
-  Phase 5 — Real-Time & Notifications        :  5 / 11 items completed  (45%)
+  Phase 5 — Real-Time & Notifications        :  9 / 11 items completed  (81%)
   Phase 6 — Payments Integration             : 11 / 15 items completed  (73%)
   Phase 7 — Testing & QA                     :  4 / 16 items completed  (25%)
   Phase 8 — Deployment & Launch              :  0 / 17 items completed   (0%)
 
-  OVERALL PROGRESS: 93 / 149 features completed (62%)
+  OVERALL PROGRESS: 97 / 149 features completed (65%)
 
 ================================================================================
 END OF FEATURE STATUS CHECKLIST

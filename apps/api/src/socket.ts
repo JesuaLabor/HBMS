@@ -2,6 +2,7 @@ import { Server } from 'socket.io';
 import jwt from 'jsonwebtoken';
 import { env } from './config/env';
 import { prisma } from './config/prisma';
+import { NotificationService } from './services/notification.service';
 
 export const initSocket = (io: Server) => {
   // Auth middleware for socket connections
@@ -39,6 +40,14 @@ export const initSocket = (io: Server) => {
       io.to(`user:${receiverId}`).emit('message:received', message);
       // Confirm to sender
       socket.emit('message:sent', message);
+
+      // Trigger Push Notification to receiver
+      await NotificationService.sendToUser(
+        receiverId,
+        `New Message from ${message.sender.name}`,
+        message.content,
+        { type: 'MESSAGE', senderId: userId, messageId: message.id }
+      );
     });
 
     // ── Typing Indicators ─────────────────────────────────────────────────────

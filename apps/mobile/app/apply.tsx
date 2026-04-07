@@ -3,7 +3,7 @@ import { View, Text, ScrollView, StyleSheet, TextInput, TouchableOpacity, Alert,
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useMutation } from '@tanstack/react-query';
 import { User, Mail, Phone, Calendar, Upload, FileText, ChevronRight, Check } from 'lucide-react-native';
-import { api } from '../../src/lib/api';
+import { api } from '../src/lib/api';
 
 export default function ApplyScreen() {
   const { propertyId, propertyName } = useLocalSearchParams();

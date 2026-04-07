@@ -3,7 +3,7 @@ import { View, Text, TextInput, TouchableOpacity, StyleSheet, ActivityIndicator,
 import { Link, useRouter } from 'expo-router';
 import { useMutation } from '@tanstack/react-query';
 import { Building2, Mail, Lock, Eye, EyeOff } from 'lucide-react-native';
-import { api } from '../../src/lib/api';
+import { api } from '../src/lib/api';
 import { useAuthStore } from '../../src/stores/auth.store';
 
 export default function LoginScreen() {

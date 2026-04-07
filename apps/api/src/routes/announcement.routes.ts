@@ -1,7 +1,8 @@
-import { Router, Response } from 'express';
+import { Router, Response, Request } from 'express';
 import { authenticate, authorize, AuthRequest } from '../middleware/auth.middleware';
 import { prisma } from '../config/prisma';
 import { z } from 'zod';
+import { NotificationService } from '../services/notification.service';
 
 const router = Router();
 
@@ -22,9 +23,17 @@ router.get('/', authenticate, async (req, res: Response) => {
 });
 
 // POST /api/announcements
-router.post('/', authenticate, authorize('OWNER', 'ADMIN'), async (_req, res: Response) => {
-  const data = announcementSchema.parse(_req.body);
+router.post('/', authenticate, authorize('OWNER', 'ADMIN'), async (req: Request, res: Response) => {
+  const data = announcementSchema.parse(req.body);
   const announcement = await prisma.announcement.create({ data });
+  
+  // Broadcast push notification
+  await NotificationService.broadcastAnnouncement(
+    data.propertyId,
+    `New Announcement: ${data.title}`,
+    data.body
+  );
+
   res.status(201).json({ success: true, data: announcement });
 });
 

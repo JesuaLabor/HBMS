@@ -3,7 +3,7 @@ import { View, Text, ScrollView, StyleSheet, TextInput, TouchableOpacity, Image,
 import { useQuery } from '@tanstack/react-query';
 import { Send, MessageSquare, ChevronLeft } from 'lucide-react-native';
 import { io } from 'socket.io-client';
-import { api } from '../../src/lib/api';
+import { api } from '../src/lib/api';
 import { useAuthStore } from '../../src/stores/auth.store';
 
 export default function MessagesScreen() {

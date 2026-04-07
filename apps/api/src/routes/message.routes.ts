@@ -1,4 +1,4 @@
-import { Router, Response } from 'express';
+import { Router, Response, Request } from 'express';
 import { authenticate, AuthRequest } from '../middleware/auth.middleware';
 import { prisma } from '../config/prisma';
 import { z } from 'zod';

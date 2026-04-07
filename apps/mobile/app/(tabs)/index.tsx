@@ -1,7 +1,7 @@
 import { View, Text, ScrollView, StyleSheet, TouchableOpacity, Image } from 'react-native';
 import { useQuery } from '@tanstack/react-query';
 import { Building2, BedDouble, Calendar, CreditCard, ChevronRight } from 'lucide-react-native';
-import { api } from '../../src/lib/api';
+import { api } from '../src/lib/api';
 import { useAuthStore } from '../../src/stores/auth.store';
 
 export default function DashboardScreen() {

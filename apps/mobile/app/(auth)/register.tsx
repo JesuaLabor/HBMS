@@ -3,7 +3,7 @@ import { View, Text, TextInput, TouchableOpacity, StyleSheet, ActivityIndicator,
 import { Link, useRouter } from 'expo-router';
 import { useMutation } from '@tanstack/react-query';
 import { UserPlus, User, Mail, Lock, Eye, EyeOff, Building2 } from 'lucide-react-native';
-import { api } from '../../src/lib/api';
+import { api } from '../src/lib/api';
 
 export default function RegisterScreen() {
   const [form, setForm] = useState({ name: '', email: '', password: '', role: 'TENANT' });
