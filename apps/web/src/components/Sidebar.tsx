@@ -2,6 +2,7 @@ import { NavLink, useNavigate } from 'react-router-dom';
 import {
   LayoutDashboard, BedDouble, Users, CreditCard,
   Wrench, Megaphone, MessageSquare, Settings, LogOut, Building2,
+  Calendar, PieChart
 } from 'lucide-react';
 import { useAuthStore } from '../stores/auth.store';
 import toast from 'react-hot-toast';
@@ -10,7 +11,9 @@ const nav = [
   { to: '/dashboard',     icon: LayoutDashboard, label: 'Dashboard' },
   { to: '/properties',    icon: Building2,        label: 'Properties' },
   { to: '/rooms',         icon: BedDouble,        label: 'Rooms' },
+  { to: '/rooms/calendar', icon: Calendar,         label: 'Calendar' },
   { to: '/tenants',       icon: Users,            label: 'Tenants' },
+  { to: '/finance',       icon: PieChart,         label: 'Finance' },
   { to: '/payments',      icon: CreditCard,       label: 'Payments' },
   { to: '/maintenance',   icon: Wrench,           label: 'Maintenance' },
   { to: '/announcements', icon: Megaphone,        label: 'Announcements' },
