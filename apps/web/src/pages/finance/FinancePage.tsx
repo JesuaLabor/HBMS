@@ -134,8 +134,7 @@ export default function FinancePage() {
           </div>
         </div>
       </div>
-阻
-   </div>
+      </div>
     </div>
   );
 }

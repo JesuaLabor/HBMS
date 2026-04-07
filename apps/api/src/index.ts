@@ -69,13 +69,15 @@ app.use((_req, res) => {
 app.use(errorHandler);
 
 // ── Start Server ──────────────────────────────────────────────────────────────
-httpServer.listen(env.PORT, () => {
-  console.log(`\n🚀 HBMS API running on http://localhost:${env.PORT}`);
-  console.log(`📡 Socket.io ready`);
-  console.log(`🌍 Environment: ${env.NODE_ENV}\n`);
-  
-  // Initialize cron jobs
-  initScheduler();
-});
+if (process.env.NODE_ENV !== 'test') {
+  httpServer.listen(env.PORT, () => {
+    console.log(`\n🚀 HBMS API running on http://localhost:${env.PORT}`);
+    console.log(`📡 Socket.io ready`);
+    console.log(`🌍 Environment: ${env.NODE_ENV}\n`);
+    
+    // Initialize cron jobs
+    initScheduler();
+  });
+}
 
 export { app, io };
