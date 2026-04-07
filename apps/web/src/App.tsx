@@ -17,6 +17,7 @@ import MaintenancePage from './pages/maintenance/MaintenancePage';
 import AnnouncementsPage from './pages/announcements/AnnouncementsPage';
 import MessagesPage from './pages/messages/MessagesPage';
 import SettingsPage from './pages/settings/SettingsPage';
+import PropertiesPage from './pages/properties/PropertiesPage';
 
 const ProtectedRoute = ({ children, roles }: { children: React.ReactNode; roles?: string[] }) => {
   const { user, accessToken } = useAuthStore();
@@ -44,6 +45,7 @@ export default function App() {
           <Route path="/announcements" element={<AnnouncementsPage />} />
           <Route path="/messages"     element={<MessagesPage />} />
           <Route path="/settings"     element={<SettingsPage />} />
+          <Route path="/properties"   element={<PropertiesPage />} />
         </Route>
 
         <Route path="*" element={<Navigate to="/" replace />} />

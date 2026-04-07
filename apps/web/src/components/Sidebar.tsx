@@ -8,6 +8,7 @@ import toast from 'react-hot-toast';
 
 const nav = [
   { to: '/dashboard',     icon: LayoutDashboard, label: 'Dashboard' },
+  { to: '/properties',    icon: Building2,        label: 'Properties' },
   { to: '/rooms',         icon: BedDouble,        label: 'Rooms' },
   { to: '/tenants',       icon: Users,            label: 'Tenants' },
   { to: '/payments',      icon: CreditCard,       label: 'Payments' },

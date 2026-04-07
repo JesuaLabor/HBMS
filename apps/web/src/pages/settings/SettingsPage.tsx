@@ -1,14 +1,22 @@
 import { useState } from 'react';
-import { useMutation } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useAuthStore } from '../../stores/auth.store';
 import { api } from '../../lib/api';
-import { Camera } from 'lucide-react';
+import { Camera, Building2, Save } from 'lucide-react';
 import toast from 'react-hot-toast';
 
 export default function SettingsPage() {
   const { user, setUser } = useAuthStore();
+  const qc = useQueryClient();
   const [photoFile, setPhotoFile] = useState<File | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
+  const [propForm, setPropForm] = useState({ name: '', address: '', description: '' });
+  const [editingProp, setEditingProp] = useState<any>(null);
+
+  const { data: properties = [] } = useQuery({
+    queryKey: ['properties'],
+    queryFn: () => api.get('/properties').then(r => r.data.data),
+  });
 
   const uploadPhoto = useMutation({
     mutationFn: () => {
@@ -19,9 +27,24 @@ export default function SettingsPage() {
     },
     onSuccess: ({ data }) => {
       setUser({ ...user!, profilePhoto: data.data.profilePhoto });
+      setPhotoFile(null);
+      setPreview(null);
       toast.success('Profile photo updated!');
     },
     onError: (e: any) => toast.error(e.response?.data?.error ?? 'Upload failed'),
+  });
+
+  const saveProp = useMutation({
+    mutationFn: () => editingProp
+      ? api.patch(`/properties/${editingProp.id}`, propForm)
+      : api.post('/properties', propForm),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ['properties'] });
+      setEditingProp(null);
+      setPropForm({ name: '', address: '', description: '' });
+      toast.success('Property saved!');
+    },
+    onError: (e: any) => toast.error(e.response?.data?.error ?? 'Error saving property'),
   });
 
   const handleFile = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -31,14 +54,19 @@ export default function SettingsPage() {
     setPreview(URL.createObjectURL(file));
   };
 
+  const startEditProp = (p: any) => {
+    setEditingProp(p);
+    setPropForm({ name: p.name, address: p.address, description: p.description ?? '' });
+  };
+
   return (
     <div>
       <div className="page-header">
         <h1 className="page-title">Settings</h1>
-        <p className="page-sub">Manage your account and preferences</p>
+        <p className="page-sub">Manage your account and properties</p>
       </div>
 
-      <div className="max-w-xl space-y-6">
+      <div className="max-w-2xl space-y-6">
         {/* Profile Photo */}
         <div className="card p-6">
           <h2 className="font-semibold text-white mb-4">Profile Photo</h2>
@@ -49,7 +77,8 @@ export default function SettingsPage() {
                   ? <img src={preview ?? user?.profilePhoto} className="w-20 h-20 object-cover" alt="" />
                   : user?.name?.charAt(0).toUpperCase()}
               </div>
-              <label htmlFor="photo-input" className="absolute inset-0 bg-black/50 rounded-2xl opacity-0 group-hover:opacity-100 flex items-center justify-center cursor-pointer transition-opacity">
+              <label htmlFor="photo-input"
+                className="absolute inset-0 bg-black/50 rounded-2xl opacity-0 group-hover:opacity-100 flex items-center justify-center cursor-pointer transition-opacity">
                 <Camera size={20} className="text-white" />
               </label>
               <input id="photo-input" type="file" accept="image/*" className="hidden" onChange={handleFile} />
@@ -58,11 +87,11 @@ export default function SettingsPage() {
               <p className="font-medium text-white">{user?.name}</p>
               <p className="text-sm text-gray-400">{user?.email}</p>
               <p className="text-xs text-gray-500 mt-1 capitalize">{user?.role?.toLowerCase()}</p>
+              <p className="text-xs text-primary-400 mt-2">Hover the avatar to change photo</p>
             </div>
           </div>
           {photoFile && (
-            <button onClick={() => uploadPhoto.mutate()} disabled={uploadPhoto.isPending}
-              className="btn-primary mt-4">
+            <button onClick={() => uploadPhoto.mutate()} disabled={uploadPhoto.isPending} className="btn-primary mt-4">
               {uploadPhoto.isPending ? 'Uploading…' : 'Save Photo'}
             </button>
           )}
@@ -74,19 +103,82 @@ export default function SettingsPage() {
           <div className="space-y-4">
             <div>
               <label className="label">Full Name</label>
-              <input className="input" defaultValue={user?.name} disabled />
+              <input className="input opacity-60 cursor-not-allowed" defaultValue={user?.name} disabled />
             </div>
             <div>
               <label className="label">Email Address</label>
-              <input className="input" defaultValue={user?.email} disabled />
+              <input className="input opacity-60 cursor-not-allowed" defaultValue={user?.email} disabled />
             </div>
             <div>
               <label className="label">Role</label>
-              <input className="input capitalize" defaultValue={user?.role?.toLowerCase()} disabled />
+              <input className="input opacity-60 capitalize cursor-not-allowed" defaultValue={user?.role?.toLowerCase()} disabled />
             </div>
           </div>
           <p className="text-xs text-gray-500 mt-4">Contact support to update your account details.</p>
         </div>
+
+        {/* Property Settings — only for OWNER/ADMIN */}
+        {(user?.role === 'OWNER' || user?.role === 'ADMIN') && (
+          <div className="card p-6">
+            <h2 className="font-semibold text-white mb-4">Property Settings</h2>
+
+            {/* List existing properties */}
+            {properties.length > 0 && (
+              <div className="space-y-3 mb-6">
+                {properties.map((p: any) => (
+                  <div key={p.id}
+                    className={`flex items-center justify-between p-3 rounded-xl border transition-colors cursor-pointer
+                      ${editingProp?.id === p.id ? 'border-primary-500/50 bg-primary-600/10' : 'border-surface-border hover:border-primary-500/30'}`}
+                    onClick={() => startEditProp(p)}
+                  >
+                    <div className="flex items-center gap-3">
+                      <div className="w-8 h-8 rounded-lg bg-primary-600/20 flex items-center justify-center">
+                        <Building2 size={15} className="text-primary-400" />
+                      </div>
+                      <div>
+                        <p className="text-sm font-medium text-white">{p.name}</p>
+                        <p className="text-xs text-gray-500">{p.address}</p>
+                      </div>
+                    </div>
+                    <span className="text-xs text-primary-400">{editingProp?.id === p.id ? 'Editing' : 'Click to edit'}</span>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {/* Edit / Add form */}
+            <form onSubmit={e => { e.preventDefault(); saveProp.mutate(); }} className="space-y-4">
+              <p className="text-sm font-medium text-gray-300">
+                {editingProp ? `Editing: ${editingProp.name}` : '+ Add New Property'}
+              </p>
+              <div>
+                <label className="label">Property Name</label>
+                <input id="settings-prop-name" className="input" placeholder="Santos Boarding House"
+                  value={propForm.name} onChange={e => setPropForm(f => ({ ...f, name: e.target.value }))} required />
+              </div>
+              <div>
+                <label className="label">Full Address</label>
+                <input id="settings-prop-address" className="input" placeholder="123 Mabini St, Quezon City"
+                  value={propForm.address} onChange={e => setPropForm(f => ({ ...f, address: e.target.value }))} required />
+              </div>
+              <div>
+                <label className="label">Description / House Rules</label>
+                <textarea id="settings-prop-desc" className="input h-24 resize-none" placeholder="Rules, amenities overview, contact info…"
+                  value={propForm.description} onChange={e => setPropForm(f => ({ ...f, description: e.target.value }))} />
+              </div>
+              <div className="flex gap-3">
+                {editingProp && (
+                  <button type="button" onClick={() => { setEditingProp(null); setPropForm({ name: '', address: '', description: '' }); }}
+                    className="btn-secondary">Cancel</button>
+                )}
+                <button type="submit" className="btn-primary gap-2" disabled={saveProp.isPending}>
+                  <Save size={15} />
+                  {saveProp.isPending ? 'Saving…' : editingProp ? 'Update Property' : 'Add Property'}
+                </button>
+              </div>
+            </form>
+          </div>
+        )}
       </div>
     </div>
   );

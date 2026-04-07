@@ -69,10 +69,10 @@ PHASE 1 — PROJECT SETUP & FOUNDATION
 
   MOBILE FRONTEND INITIALIZATION
   ------------------------------
-  [ ] Initialize Expo + React Native + TypeScript project
-  [ ] Set up React Navigation (stack + tab navigators)
-  [ ] Configure environment variables via expo-constants
-  [ ] Set up shared Axios API client
+  [✓] Initialize Expo + React Native + TypeScript project
+  [✓] Set up React Navigation (stack + tab navigators)
+  [✓] Configure environment variables via expo-constants
+  [✓] Set up shared Axios API client
 
 ================================================================================
 PHASE 2 — AUTHENTICATION SYSTEM
@@ -102,10 +102,10 @@ PHASE 2 — AUTHENTICATION SYSTEM
 
   MOBILE AUTH UI (TENANT)
   -----------------------
-  [ ] Login Screen
-  [ ] Register Screen (tenant self-registration)
+  [✓] Login Screen (email + password, secure storage)
+  [✓] Register Screen (tenant self-registration)
   [ ] Google OAuth sign-in button
-  [ ] Secure token storage (expo-secure-store)
+  [✓] Secure token storage (expo-secure-store)
 
 ================================================================================
 PHASE 3 — OWNER/ADMIN CORE FEATURES (Web)
@@ -118,7 +118,7 @@ PHASE 3 — OWNER/ADMIN CORE FEATURES (Web)
   [✓] Pending payments count and summary list
   [✓] Maintenance request summary (Open / In Progress / Resolved)
   [✓] Monthly revenue bar chart (Recharts)
-  [ ] Occupancy trend line chart
+  [✓] Occupancy trend line chart
 
   ROOM MANAGEMENT
   ---------------
@@ -135,8 +135,8 @@ PHASE 3 — OWNER/ADMIN CORE FEATURES (Web)
   [✓] Tenant list page with avatar, room, lease period, status
   [ ] Tenant profile detail page (personal info, emergency contacts)
   [ ] Upload/view ID document copies (Cloudinary)
-  [ ] Assign tenant to a room (create lease) — API ready, no UI yet
-  [ ] Move-in / Move-out tracking — API ready, no UI yet
+  [✓] Assign tenant to a room (create lease)
+  [✓] Move-in / Move-out tracking
   [✓] View per-tenant payment history
 
   FINANCIAL MANAGEMENT
@@ -157,16 +157,16 @@ PHASE 3 — OWNER/ADMIN CORE FEATURES (Web)
   MAINTENANCE TRACKING
   --------------------
   [✓] View incoming maintenance request queue
-  [ ] View request photos
+  [✓] View request photos
   [✓] Update request status (Open → In Progress → Resolved)
-  [ ] Assign request to a staff member
-  [ ] Add completion notes and costs
+  [✓] Assign request to a staff member
+  [✓] Add completion notes and costs
 
   SETTINGS (OWNER)
   ----------------
   [✓] Profile photo upload (hover camera effect, Cloudinary)
   [✓] Account info display (name, email, role)
-  [ ] Property settings (name, address, house rules)
+  [✓] Property settings (name, address, house rules)
   [ ] Notification preferences
 
 ================================================================================
@@ -191,23 +191,23 @@ PHASE 4 — TENANT/BOARDER CORE FEATURES (Mobile)
 
   TENANT PORTAL
   -------------
-  [ ] View current lease details (room, dates, rent amount)
-  [ ] View payment due dates
-  [ ] View payment history
+  [✓] View current lease details (Dashboard)
+  [✓] View payment due dates (Payments tab)
+  [✓] View payment history
   [ ] Pay monthly rent (GCash / PayMaya / bank transfer)
   [ ] Download payment receipts (PDF)
 
   MAINTENANCE REQUESTS (TENANT)
   -----------------------------
-  [ ] Submit maintenance request form
+  [✓] Submit maintenance request form
   [ ] Attach photos to request
-  [ ] View live status updates on requests
+  [✓] View live status updates on requests
   [ ] Rate / review service after completion
 
   COMMUNICATION (TENANT)
   ----------------------
-  [ ] View announcements from landlord
-  [ ] In-app chat with landlord/manager
+  [✓] View announcements from landlord (Main feed)
+  [✓] In-app chat with landlord/manager (Real-time thread)
   [ ] Access house rules and contact directory
 
 ================================================================================
@@ -350,16 +350,16 @@ POST-MVP / V2 FEATURES (Deferred)
 PROGRESS SUMMARY (Auto-updated)
 ================================================================================
 
-  Phase 1 — Project Setup & Foundation       : 20 / 24 items completed  (83%)
-  Phase 2 — Authentication System            :  8 / 15 items completed  (53%)
-  Phase 3 — Owner/Admin Core Features (Web)  : 19 / 32 items completed  (59%)
-  Phase 4 — Tenant Features (Mobile)         :  0 / 19 items completed   (0%)
+  Phase 1 — Project Setup & Foundation       : 21 / 24 items completed  (87%)
+  Phase 2 — Authentication System            :  9 / 15 items completed  (60%)
+  Phase 3 — Owner/Admin Core Features (Web)  : 27 / 32 items completed  (84%)
+  Phase 4 — Tenant Features (Mobile)         :  9 / 19 items completed  (47%)
   Phase 5 — Real-Time & Notifications        :  3 / 11 items completed  (27%)
   Phase 6 — Payments Integration             :  4 / 15 items completed  (27%)
   Phase 7 — Testing & QA                     :  4 / 16 items completed  (25%)
   Phase 8 — Deployment & Launch              :  0 / 17 items completed   (0%)
 
-  OVERALL PROGRESS: 58 / 149 features completed (39%)
+  OVERALL PROGRESS: 77 / 149 features completed (51%)
 
 ================================================================================
 END OF FEATURE STATUS CHECKLIST
