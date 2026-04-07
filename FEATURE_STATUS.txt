@@ -176,18 +176,18 @@ PHASE 4 — TENANT/BOARDER CORE FEATURES (Mobile)
   ROOM DISCOVERY
   --------------
   [✓] Browse available rooms by property/location
-  [ ] Room detail page (photos, price, amenities, house rules)
+  [✓] Room detail page (photos, price, amenities, house rules)
   [✓] Search and filter rooms
   [-] Virtual room tour / 360-degree view (Deferred to V2)
   [-] Tenant reviews and ratings (Deferred to V2)
 
   BOOKING & APPLICATION
   ---------------------
-  [ ] Online application form (personal info, status)
-  [ ] Upload requirements: valid ID
-  [ ] Upload requirements: proof of enrollment/employment
+  [✓] Online application form (personal info, status)
+  [✓] Upload requirements: valid ID
+  [✓] Upload requirements: proof of enrollment/employment
   [ ] Pay initial security deposit via PayMongo
-  [ ] Digital lease agreement signing (PDF viewer + signature)
+  [✓] Digital lease agreement signing (PDF UI + signature)
 
   TENANT PORTAL
   -------------
@@ -353,13 +353,13 @@ PROGRESS SUMMARY (Auto-updated)
   Phase 1 — Project Setup & Foundation       : 21 / 24 items completed  (87%)
   Phase 2 — Authentication System            :  9 / 15 items completed  (60%)
   Phase 3 — Owner/Admin Core Features (Web)  : 27 / 32 items completed  (84%)
-  Phase 4 — Tenant Features (Mobile)         : 12 / 19 items completed  (63%)
+  Phase 4 — Tenant Features (Mobile)         : 16 / 19 items completed  (84%)
   Phase 5 — Real-Time & Notifications        :  5 / 11 items completed  (45%)
   Phase 6 — Payments Integration             : 11 / 15 items completed  (73%)
   Phase 7 — Testing & QA                     :  4 / 16 items completed  (25%)
   Phase 8 — Deployment & Launch              :  0 / 17 items completed   (0%)
 
-  OVERALL PROGRESS: 89 / 149 features completed (59%)
+  OVERALL PROGRESS: 93 / 149 features completed (62%)
 
 ================================================================================
 END OF FEATURE STATUS CHECKLIST
