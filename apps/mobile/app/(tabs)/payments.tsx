@@ -2,6 +2,7 @@ import { View, Text, ScrollView, StyleSheet, TouchableOpacity, RefreshControl } 
 import { useQuery } from '@tanstack/react-query';
 import { CreditCard, Calendar, CheckCircle2, Clock, AlertCircle } from 'lucide-react-native';
 import { api } from '../../src/lib/api';
+import { useRouter } from 'expo-router';
 
 const STATUS_CONFIG: Record<string, any> = {
   PAID:     { color: '#10b981', icon: CheckCircle2, label: 'Paid' },
@@ -11,6 +12,7 @@ const STATUS_CONFIG: Record<string, any> = {
 };
 
 export default function PaymentsScreen() {
+  const router = useRouter();
   const { data: payments = [], isLoading, refetch } = useQuery({
     queryKey: ['payments/tenant'],
     queryFn: () => api.get('/payments').then(r => r.data.data),
@@ -35,7 +37,18 @@ export default function PaymentsScreen() {
             const Icon = config.icon;
 
             return (
-              <TouchableOpacity key={p.id} style={styles.paymentCard}>
+              <TouchableOpacity 
+                key={p.id} 
+                style={styles.paymentCard}
+                onPress={() => {
+                  if (p.status !== 'PAID') {
+                    router.push({
+                      pathname: '/checkout',
+                      params: { paymentId: p.id, amount: p.amount, description: `Rent for ${new Date(p.dueDate).toLocaleDateString()}` }
+                    } as any);
+                  }
+                }}
+              >
                 <View style={styles.cardInfo}>
                   <Text style={styles.amount}>₱{p.amount.toLocaleString()}</Text>
                   <View style={styles.dateRow}>

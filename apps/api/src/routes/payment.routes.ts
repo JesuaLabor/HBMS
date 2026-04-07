@@ -1,7 +1,8 @@
-import { Router, Response } from 'express';
+import { Router, Response, Request } from 'express';
 import { authenticate, authorize, AuthRequest } from '../middleware/auth.middleware';
 import { prisma } from '../config/prisma';
 import { paymentLimiter } from '../middleware/rateLimiter';
+import { PaymongoService } from '../services/paymongo.service';
 import { z } from 'zod';
 
 const router = Router();
@@ -56,19 +57,31 @@ router.post('/', authenticate, authorize('OWNER', 'ADMIN'), async (_req, res: Re
   res.status(201).json({ success: true, data: payment });
 });
 
-// POST /api/payments/initiate — tenant initiates online payment (PayMongo)
-router.post('/initiate', authenticate, authorize('TENANT'), paymentLimiter, async (req: AuthRequest, res: Response): Promise<void> => {
-  const { paymentId } = req.body;
-  const payment = await prisma.payment.findUnique({ where: { id: paymentId } });
+// POST /api/payments/:id/intent — tenant initiates online payment (PayMongo)
+router.post('/:id/intent', authenticate, authorize('TENANT'), paymentLimiter, async (req: AuthRequest, res: Response): Promise<void> => {
+  const { id } = req.params;
+  const payment = await prisma.payment.findUnique({ where: { id }, include: { tenant: { include: { user: true } } } });
+  
   if (!payment) { res.status(404).json({ success: false, error: 'Payment not found' }); return; }
+  if (payment.tenant.userId !== req.user!.id) { res.status(403).json({ success: false, error: 'Forbidden' }); return; }
+  if (payment.status === 'PAID') { res.status(400).json({ success: false, error: 'Payment already completed' }); return; }
 
-  // TODO: Create PayMongo payment intent and return checkout URL
-  // For now, return a placeholder  
-  res.json({
-    success: true,
-    message: 'PayMongo integration coming in Phase 6',
-    data: { paymentId: payment.id, amount: payment.amount },
-  });
+  try {
+    const intent = await PaymongoService.createPaymentIntent(
+      payment.amount,
+      `HBMS Rent Payment - ${payment.tenant.user.name}`
+    );
+    
+    // Update payment record with PayMongo ID for webhook mapping
+    await prisma.payment.update({
+      where: { id: payment.id },
+      data: { paymongoId: intent.id },
+    });
+
+    res.json({ success: true, data: intent });
+  } catch (error: any) {
+    res.status(500).json({ success: false, error: error.message });
+  }
 });
 
 // GET /api/payments/summary — financial summary for dashboard

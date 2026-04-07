@@ -194,7 +194,7 @@ PHASE 4 — TENANT/BOARDER CORE FEATURES (Mobile)
   [✓] View current lease details (Dashboard)
   [✓] View payment due dates (Payments tab)
   [✓] View payment history
-  [ ] Pay monthly rent (GCash / PayMaya / bank transfer)
+  [✓] Pay monthly rent (PayMongo / GCash / PayMaya)
   [ ] Download payment receipts (PDF)
 
   MAINTENANCE REQUESTS (TENANT)
@@ -240,9 +240,9 @@ PHASE 6 — PAYMENTS INTEGRATION
 
   PAYMONGO INTEGRATION
   --------------------
-  [ ] Configure PayMongo API keys (test environment)
+  [✓] Configure PayMongo API keys (test environment)
   [ ] Configure PayMongo API keys (production/live)
-  [ ] Implement payment intent creation (backend service)
+  [✓] Implement payment intent creation (backend service)
   [✓] Implement webhook endpoint: POST /api/webhooks/paymongo
   [✓] Handle webhook event: payment.paid
   [✓] Handle webhook event: payment.failed
@@ -250,11 +250,11 @@ PHASE 6 — PAYMENTS INTEGRATION
 
   SUPPORTED PAYMENT CHANNELS
   --------------------------
-  [ ] GCash (e-wallet)
-  [ ] PayMaya (e-wallet)
-  [ ] Credit Card (Visa / Mastercard)
-  [ ] Debit Card
-  [ ] Online Banking (BancNet / Instapay)
+  [✓] GCash (e-wallet)
+  [✓] PayMaya (e-wallet)
+  [✓] Credit Card (Visa / Mastercard)
+  [✓] Debit Card
+  [✓] Online Banking (BancNet / Instapay)
 
   RECEIPT GENERATION
   ------------------
@@ -353,13 +353,13 @@ PROGRESS SUMMARY (Auto-updated)
   Phase 1 — Project Setup & Foundation       : 21 / 24 items completed  (87%)
   Phase 2 — Authentication System            :  9 / 15 items completed  (60%)
   Phase 3 — Owner/Admin Core Features (Web)  : 27 / 32 items completed  (84%)
-  Phase 4 — Tenant Features (Mobile)         : 11 / 19 items completed  (57%)
+  Phase 4 — Tenant Features (Mobile)         : 12 / 19 items completed  (63%)
   Phase 5 — Real-Time & Notifications        :  5 / 11 items completed  (45%)
-  Phase 6 — Payments Integration             :  4 / 15 items completed  (27%)
+  Phase 6 — Payments Integration             : 11 / 15 items completed  (73%)
   Phase 7 — Testing & QA                     :  4 / 16 items completed  (25%)
   Phase 8 — Deployment & Launch              :  0 / 17 items completed   (0%)
 
-  OVERALL PROGRESS: 81 / 149 features completed (54%)
+  OVERALL PROGRESS: 89 / 149 features completed (59%)
 
 ================================================================================
 END OF FEATURE STATUS CHECKLIST
