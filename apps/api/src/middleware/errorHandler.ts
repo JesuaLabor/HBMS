@@ -1,5 +1,6 @@
 import { Request, Response, NextFunction } from 'express';
 import { ZodError } from 'zod';
+import { logger } from '../config/logger';
 
 export interface AppError extends Error {
   statusCode?: number;
@@ -21,7 +22,9 @@ export const errorHandler = (
   }
 
   if (process.env.NODE_ENV !== 'production') {
-    console.error(`[ERROR] ${err.stack}`);
+    logger.error(`[ERROR] ${err.stack}`);
+  } else {
+    logger.error(`[ERROR] ${err.message}`);
   }
 
   res.status(statusCode).json({

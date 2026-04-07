@@ -3,6 +3,7 @@ import { useAuthStore } from '../stores/auth.store';
 import Constants from 'expo-constants';
 
 const getBaseUrl = () => {
+  if (process.env.EXPO_PUBLIC_API_URL) return process.env.EXPO_PUBLIC_API_URL;
   const host = Constants.expoConfig?.hostUri?.split(':')[0];
   if (!host) return 'http://localhost:3000/api';
   return `http://${host}:3000/api`;
