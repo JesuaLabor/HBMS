@@ -1,0 +1,365 @@
+================================================================================
+  HBMS - BOARDING HOUSE MANAGEMENT SYSTEM
+  FEATURE STATUS CHECKLIST
+  Last Updated: 2026-04-07
+================================================================================
+
+STATUS LEGEND
+-------------
+  [ ] NOT STARTED   — Work has not begun
+  [~] IN PROGRESS   — Currently being worked on
+  [✓] COMPLETED     — Feature is built and tested
+  [!] BLOCKED       — Waiting on a dependency or decision
+  [-] DEFERRED      — Postponed to a later phase or V2
+
+Note: Update the status symbol and "Last Updated" date above
+whenever you change any item.
+
+================================================================================
+PHASE 1 — PROJECT SETUP & FOUNDATION
+================================================================================
+
+  REPOSITORY & PROJECT STRUCTURE
+  --------------------------------
+  [ ] Initialize monorepo (pnpm workspaces / Turborepo)
+  [ ] Create /apps/web package (React + TS + Tailwind)
+  [ ] Create /apps/mobile package (Expo + React Native + TS)
+  [ ] Create /apps/api package (Node.js + Express + TS)
+  [ ] Create /packages/shared (shared types, utilities, UI primitives)
+  [ ] Set up .gitignore files for all packages
+  [ ] Create .env.example files for all packages
+  [ ] Configure ESLint + Prettier across all packages
+
+  BACKEND INITIALIZATION
+  ----------------------
+  [ ] Initialize Node.js + Express + TypeScript project
+  [ ] Set up Prisma ORM with PostgreSQL connection
+  [ ] Configure environment variables (.env):
+        DATABASE_URL, JWT_SECRET, CLOUDINARY_*, PAYMONGO_*
+  [ ] Set up base Express server with health-check (GET /api/health)
+  [ ] Set up folder structure:
+        /src/routes
+        /src/controllers
+        /src/services
+        /src/middleware
+        /src/models
+        /src/utils
+
+  DATABASE SCHEMA DESIGN
+  ----------------------
+  [ ] Design Prisma schema — User model
+  [ ] Design Prisma schema — Property model
+  [ ] Design Prisma schema — Room model
+  [ ] Design Prisma schema — Tenant model
+  [ ] Design Prisma schema — Payment model
+  [ ] Design Prisma schema — MaintenanceRequest model
+  [ ] Design Prisma schema — Message model
+  [ ] Design Prisma schema — Announcement model
+  [ ] Run initial Prisma migration
+  [ ] Seed database with sample owner and tenant accounts
+
+  WEB FRONTEND INITIALIZATION
+  ---------------------------
+  [ ] Initialize React + TypeScript + Vite project
+  [ ] Install and configure Tailwind CSS
+  [ ] Set up React Router (page routing)
+  [ ] Create base layout components: Sidebar, Topbar, PageWrapper
+  [ ] Set up Axios API client (base URL + token interceptors)
+  [ ] Set up TanStack Query (React Query) for data fetching
+
+  MOBILE FRONTEND INITIALIZATION
+  ------------------------------
+  [ ] Initialize Expo + React Native + TypeScript project
+  [ ] Set up React Navigation (stack + tab navigators)
+  [ ] Configure environment variables via expo-constants
+  [ ] Set up shared Axios API client
+
+================================================================================
+PHASE 2 — AUTHENTICATION SYSTEM
+================================================================================
+
+  BACKEND AUTH ENDPOINTS
+  ----------------------
+  [ ] POST /api/auth/register   (Owner registration)
+  [ ] POST /api/auth/login      (Email + password)
+  [ ] POST /api/auth/refresh    (Refresh access token)
+  [ ] POST /api/auth/logout     (Invalidate refresh token)
+  [ ] GET  /api/auth/me         (Get current user profile)
+  [ ] POST /api/auth/google     (Google OAuth for tenants)
+
+  ROLE-BASED ACCESS CONTROL (RBAC)
+  ---------------------------------
+  [ ] Define roles: ADMIN, OWNER, STAFF, TENANT
+  [ ] Create JWT auth middleware for protected routes
+  [ ] Create role-guard middleware to restrict by role
+
+  WEB ADMIN AUTH UI
+  -----------------
+  [ ] Login Page (email + password)
+  [ ] Registration Page (new boarding house owners)
+  [ ] Persistent auth state (Zustand + localStorage)
+  [ ] Protected route wrappers per role
+
+  MOBILE AUTH UI (TENANT)
+  -----------------------
+  [ ] Login Screen
+  [ ] Register Screen (tenant self-registration)
+  [ ] Google OAuth sign-in button
+  [ ] Secure token storage (expo-secure-store)
+
+================================================================================
+PHASE 3 — OWNER/ADMIN CORE FEATURES (Web)
+================================================================================
+
+  DASHBOARD
+  ---------
+  [ ] Revenue overview card (monthly/yearly totals)
+  [ ] Occupancy rate card (occupied vs total rooms)
+  [ ] Pending payments count and summary list
+  [ ] Maintenance request summary (Open / In Progress / Resolved)
+  [ ] Monthly revenue bar chart
+  [ ] Occupancy trend line chart
+
+  ROOM MANAGEMENT
+  ---------------
+  [ ] Room listing page (filterable by status)
+  [ ] Add room form
+  [ ] Edit room form
+  [ ] Delete room (with confirmation)
+  [ ] Upload room photos (Cloudinary)
+  [ ] Set room type, price, and amenities
+  [ ] View room availability calendar
+
+  TENANT MANAGEMENT
+  -----------------
+  [ ] Tenant list page with search and filter
+  [ ] Tenant profile detail page (personal info, emergency contacts)
+  [ ] Upload/view ID document copies (Cloudinary)
+  [ ] Assign tenant to a room (create lease)
+  [ ] Move-in / Move-out tracking
+  [ ] View per-tenant payment history
+
+  FINANCIAL MANAGEMENT
+  --------------------
+  [ ] Payment list with filter (Paid, Pending, Overdue)
+  [ ] Generate and view invoices per tenant
+  [ ] Record manual payments
+  [ ] Expense tracking (utilities, maintenance, repairs)
+  [ ] Monthly financial summary report
+  [ ] Export financial report to PDF / CSV
+
+  ANNOUNCEMENTS
+  -------------
+  [ ] Create and broadcast announcement to all tenants
+  [ ] View announcement history list
+  [ ] Delete/edit announcements
+
+  MAINTENANCE TRACKING
+  --------------------
+  [ ] View incoming maintenance request queue
+  [ ] View request photos
+  [ ] Update request status (Open → In Progress → Resolved)
+  [ ] Assign request to a staff member
+  [ ] Add completion notes and costs
+
+  SETTINGS (OWNER)
+  ----------------
+  [ ] Owner profile editor (name, photo, contact)
+  [ ] Property settings (name, address, house rules)
+  [ ] Notification preferences
+
+================================================================================
+PHASE 4 — TENANT/BOARDER CORE FEATURES (Mobile)
+================================================================================
+
+  ROOM DISCOVERY
+  --------------
+  [ ] Browse available rooms by property/location
+  [ ] Room detail page (photos, price, amenities, house rules)
+  [ ] Search and filter rooms
+  [-] Virtual room tour / 360-degree view (Deferred to V2)
+  [-] Tenant reviews and ratings (Deferred to V2)
+
+  BOOKING & APPLICATION
+  ---------------------
+  [ ] Online application form (personal info, status)
+  [ ] Upload requirements: valid ID
+  [ ] Upload requirements: proof of enrollment/employment
+  [ ] Pay initial security deposit via PayMongo
+  [ ] Digital lease agreement signing (PDF viewer + signature)
+
+  TENANT PORTAL
+  -------------
+  [ ] View current lease details (room, dates, rent amount)
+  [ ] View payment due dates
+  [ ] View payment history
+  [ ] Pay monthly rent (GCash / PayMaya / bank transfer)
+  [ ] Download payment receipts (PDF)
+
+  MAINTENANCE REQUESTS (TENANT)
+  -----------------------------
+  [ ] Submit maintenance request form
+  [ ] Attach photos to request
+  [ ] View live status updates on requests
+  [ ] Rate / review service after completion
+
+  COMMUNICATION (TENANT)
+  ----------------------
+  [ ] View announcements from landlord
+  [ ] In-app chat with landlord/manager
+  [ ] Access house rules and contact directory
+
+================================================================================
+PHASE 5 — REAL-TIME FEATURES & NOTIFICATIONS
+================================================================================
+
+  IN-APP CHAT (Socket.io)
+  -----------------------
+  [ ] Socket.io server setup on backend
+  [ ] Real-time messaging (tenant ↔ owner/staff)
+  [ ] Message history stored in PostgreSQL
+  [ ] Unread message badge counter
+
+  PUSH NOTIFICATIONS (Firebase Cloud Messaging)
+  ---------------------------------------------
+  [ ] FCM project setup and credentials configured
+  [ ] Payment due reminders (scheduled/automated)
+  [ ] Maintenance request status update notifications
+  [ ] New announcement notifications
+  [ ] New message received notifications
+
+  REAL-TIME DASHBOARD (Owner)
+  ---------------------------
+  [ ] Live occupancy and payment status indicators
+  [ ] Maintenance request queue live updates
+
+================================================================================
+PHASE 6 — PAYMENTS INTEGRATION
+================================================================================
+
+  PAYMONGO INTEGRATION
+  --------------------
+  [ ] Configure PayMongo API keys (test environment)
+  [ ] Configure PayMongo API keys (production/live)
+  [ ] Implement payment intent creation (backend service)
+  [ ] Implement webhook endpoint: POST /api/webhooks/paymongo
+  [ ] Handle webhook event: payment.paid
+  [ ] Handle webhook event: payment.failed
+  [ ] Update payment record status on webhook receipt
+
+  SUPPORTED PAYMENT CHANNELS
+  --------------------------
+  [ ] GCash (e-wallet)
+  [ ] PayMaya (e-wallet)
+  [ ] Credit Card (Visa / Mastercard)
+  [ ] Debit Card
+  [ ] Online Banking (BancNet / Instapay)
+
+  RECEIPT GENERATION
+  ------------------
+  [ ] Auto-generate PDF receipt on successful payment
+  [ ] Store receipt PDF URL via Cloudinary
+  [ ] Notify tenant via push notification
+  [ ] Display receipt download link in tenant portal
+
+================================================================================
+PHASE 7 — TESTING & QUALITY ASSURANCE
+================================================================================
+
+  BACKEND TESTING
+  ---------------
+  [ ] Unit tests for services (Jest)
+  [ ] Integration tests for API endpoints (Supertest)
+  [ ] Test all auth flows (register, login, refresh, logout)
+  [ ] Test payment webhook handling
+  [ ] Test RBAC role-guard middleware
+
+  WEB FRONTEND TESTING
+  --------------------
+  [ ] Component tests (React Testing Library)
+  [ ] E2E test: Login / Register flow (Playwright or Cypress)
+  [ ] E2E test: Room creation flow
+  [ ] E2E test: Tenant payment flow
+
+  MOBILE TESTING
+  --------------
+  [ ] Test on iOS simulator via Expo Go
+  [ ] Test on Android emulator via Expo Go
+  [ ] Test payment flows (staging PayMongo environment)
+
+  SECURITY AUDIT
+  --------------
+  [ ] Input validation and sanitization (Zod on backend)
+  [ ] Rate limiting on auth endpoints
+  [ ] Rate limiting on payment endpoints
+  [ ] HTTPS enforcement in production
+  [ ] Audit: no sensitive keys committed to source code
+  [ ] Audit: JWT expiration and refresh logic is secure
+
+================================================================================
+PHASE 8 — DEPLOYMENT & LAUNCH
+================================================================================
+
+  BACKEND DEPLOYMENT
+  ------------------
+  [ ] Deploy Express API to Railway or Render
+  [ ] Configure production environment variables on host
+  [ ] Set up Redis instance (Railway plugin or Upstash)
+  [ ] Run production database migrations
+  [ ] Verify health-check endpoint in production
+
+  WEB FRONTEND DEPLOYMENT
+  -----------------------
+  [ ] Deploy React web app to Vercel
+  [ ] Set VITE_API_URL to production API URL
+  [ ] Configure custom domain (e.g., admin.hbms.ph)
+  [ ] Verify all pages load correctly in production
+
+  MOBILE APP DEPLOYMENT
+  ---------------------
+  [ ] Build production app with Expo EAS Build
+  [ ] Submit to Google Play Store (Android)
+  [ ] Submit to Apple App Store (iOS)
+  [ ] Configure Expo OTA (over-the-air) updates
+
+  MONITORING & OBSERVABILITY
+  --------------------------
+  [ ] Set up Sentry error tracking (frontend web)
+  [ ] Set up Sentry error tracking (backend API)
+  [ ] Set up Sentry error tracking (mobile app)
+  [ ] Configure uptime monitoring (UptimeRobot or Better Uptime)
+  [ ] Set up structured logging (Winston or Pino on backend)
+
+================================================================================
+POST-MVP / V2 FEATURES (Deferred)
+================================================================================
+
+  [-] Boarder reviews and ratings for rooms/properties
+  [-] Virtual room tours (360-degree photo integration)
+  [-] AI-powered rent pricing suggestions
+  [-] Multi-property support for owner accounts
+  [-] Automated lease renewal reminders + digital re-signing
+  [-] Visitor logbook / guest registration module
+  [-] Staff management with individual logins and task assignment
+  [-] eKYC identity verification integration
+  [-] Expense analytics and profit/loss visual reporting
+  [-] Referral system for tenant acquisition
+
+================================================================================
+PROGRESS SUMMARY (Update Manually)
+================================================================================
+
+  Phase 1 — Project Setup & Foundation       : 0 / 24 items completed
+  Phase 2 — Authentication System            : 0 / 15 items completed
+  Phase 3 — Owner/Admin Core Features (Web)  : 0 / 32 items completed
+  Phase 4 — Tenant Features (Mobile)         : 0 / 19 items completed
+  Phase 5 — Real-Time & Notifications        : 0 / 11 items completed
+  Phase 6 — Payments Integration             : 0 / 15 items completed
+  Phase 7 — Testing & QA                     : 0 / 16 items completed
+  Phase 8 — Deployment & Launch              : 0 / 17 items completed
+
+  OVERALL PROGRESS: 0 / 149 features completed (0%)
+
+================================================================================
+END OF FEATURE STATUS CHECKLIST
+================================================================================

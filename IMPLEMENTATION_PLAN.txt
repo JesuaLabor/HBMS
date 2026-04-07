@@ -1,0 +1,355 @@
+================================================================================
+  HBMS - BOARDING HOUSE MANAGEMENT SYSTEM
+  IMPLEMENTATION PLAN
+  Created: 2026-04-07
+================================================================================
+
+OVERVIEW
+--------
+This document outlines the phased implementation plan for the Boarding House
+Management System (HBMS), a full-platform solution targeting two primary user
+types: Owners/Managers (web-first admin panel) and Tenants/Boarders
+(mobile-first application).
+
+The goal is to build a robust, scalable, and user-friendly system with features
+covering room management, tenant management, financial tracking, maintenance,
+real-time communication, and online payments.
+
+================================================================================
+TECH STACK DECISIONS
+================================================================================
+
+  Frontend (Web - Admin Panel):
+    - React + TypeScript
+    - Tailwind CSS
+    - React Router (navigation)
+    - React Query / TanStack Query (server state management)
+    - Zustand or Redux Toolkit (global state)
+
+  Frontend (Mobile - Tenant App):
+    - React Native (Expo)
+    - React Navigation
+
+  Shared:
+    - Design System / Component Library (shared between web + mobile)
+
+  Backend:
+    - Node.js + Express (REST API)
+    - TypeScript
+    - Prisma ORM
+
+  Database:
+    - PostgreSQL (primary data store)
+    - Redis (caching, sessions, real-time pub/sub)
+
+  File Storage:
+    - Cloudinary (profile photos, room photos, documents)
+
+  Authentication:
+    - JWT (access + refresh tokens)
+    - OAuth (Google login)
+
+  Payments:
+    - PayMongo API (GCash, PayMaya, credit/debit cards, bank transfers)
+
+  Real-Time:
+    - Socket.io (chat, live notifications)
+    - Firebase Cloud Messaging (push notifications for mobile)
+
+  Hosting:
+    - Backend: Railway or Render
+    - Web Frontend: Vercel
+    - Mobile: Expo EAS (App Store + Play Store)
+    - Database: Supabase or managed PostgreSQL (Railway)
+
+================================================================================
+PHASE 1 — PROJECT SETUP & FOUNDATION
+================================================================================
+Estimated Duration: 1-2 Weeks
+
+  [ ] 1.1 Repository & Project Structure
+        - Initialize monorepo (e.g., using pnpm workspaces or Turborepo)
+        - Create three packages: /apps/web, /apps/mobile, /apps/api
+        - Create /packages/shared for shared types, utilities, and UI primitives
+        - Set up .gitignore, .env.example files for each package
+        - Configure ESLint + Prettier for code consistency
+
+  [ ] 1.2 Backend Initialization
+        - Initialize Node.js + Express project with TypeScript
+        - Set up Prisma with the PostgreSQL connection
+        - Configure environment variables (.env):
+            DATABASE_URL, JWT_SECRET, CLOUDINARY_*, PAYMONGO_*
+        - Set up basic Express server with health-check endpoint (GET /api/health)
+        - Set up folder structure:
+            /src/routes, /src/controllers, /src/services,
+            /src/middleware, /src/models, /src/utils
+
+  [ ] 1.3 Database Schema Design (Initial)
+        - Design and create Prisma schema for these core models:
+            User (id, name, email, passwordHash, role, profilePhoto, createdAt)
+            Property (id, ownerId, name, address, description, photos)
+            Room (id, propertyId, roomNumber, type, price, status, photos)
+            Tenant (id, userId, roomId, leaseStart, leaseEnd, status)
+            Payment (id, tenantId, amount, status, method, paidAt, dueDate)
+            MaintenanceRequest (id, tenantId, roomId, title, desc, status, photos)
+            Message (id, senderId, receiverId, content, sentAt)
+            Announcement (id, propertyId, title, body, createdAt)
+        - Run initial Prisma migration
+        - Seed database with sample owner and tenant accounts
+
+  [ ] 1.4 Web Frontend Initialization
+        - Initialize React + TypeScript project using Vite
+        - Install and configure Tailwind CSS
+        - Set up React Router for page routing
+        - Create base layout components: Sidebar, Topbar, PageWrapper
+        - Set up API client (Axios instance with base URL + token interceptors)
+        - Set up React Query for data fetching
+
+  [ ] 1.5 Mobile Frontend Initialization
+        - Initialize Expo + React Native + TypeScript project
+        - Set up React Navigation (stack + tab navigators)
+        - Configure environment variables via expo-constants
+        - Set up shared Axios API client
+
+================================================================================
+PHASE 2 — AUTHENTICATION SYSTEM
+================================================================================
+Estimated Duration: 1-2 Weeks
+
+  [ ] 2.1 Backend Auth Endpoints
+        - POST /api/auth/register (Owner registration)
+        - POST /api/auth/login    (Email + password login)
+        - POST /api/auth/refresh  (Refresh access token)
+        - POST /api/auth/logout   (Invalidate refresh token)
+        - GET  /api/auth/me       (Get current user profile)
+        - POST /api/auth/google   (OAuth via Google for tenants)
+
+  [ ] 2.2 Role-Based Access Control (RBAC)
+        - Define roles: ADMIN (system superadmin), OWNER, STAFF, TENANT
+        - Create auth middleware to verify JWT on protected routes
+        - Create role-guard middleware to restrict routes by role
+
+  [ ] 2.3 Web Admin Auth UI
+        - Login Page (email + password)
+        - Registration Page (for new boarding house owners)
+        - Persistent auth state using Zustand + localStorage token storage
+        - Protected route wrappers per role
+
+  [ ] 2.4 Mobile Auth UI (Tenant)
+        - Login Screen
+        - Register Screen (tenant self-registration)
+        - Google OAuth sign-in button
+        - Secure token storage using expo-secure-store
+
+================================================================================
+PHASE 3 — OWNER/ADMIN CORE FEATURES (Web)
+================================================================================
+Estimated Duration: 3-4 Weeks
+
+  [ ] 3.1 Dashboard
+        - Revenue overview card (monthly/yearly totals from payments)
+        - Occupancy rate card (occupied/total rooms)
+        - Pending payments count/list
+        - Maintenance request summary (open, in-progress, resolved)
+        - Charts: monthly revenue bar chart, occupancy trends line chart
+
+  [ ] 3.2 Room Management
+        - Room listing page (filterable by status: Available, Occupied,
+          Under Maintenance)
+        - Add/Edit/Delete room form
+        - Upload room photos (Cloudinary integration)
+        - Set room type, price, amenities
+
+  [ ] 3.3 Tenant Management
+        - Tenant list page with search and filter
+        - Tenant profile detail page:
+            Personal info, emergency contacts, ID document uploads
+        - Assign tenant to a room (create lease)
+        - Move-in / Move-out tracking
+        - View per-tenant payment history
+
+  [ ] 3.4 Financial Management
+        - Payment list with filter (Paid, Pending, Overdue)
+        - Generate/view invoices per tenant
+        - Record manual payments
+        - Expense tracking (add utility costs, maintenance costs)
+        - Financial reports page (monthly summary, export to PDF/CSV option)
+
+  [ ] 3.5 Announcements
+        - Create and broadcast announcements to all tenants of a property
+        - Announcement history list
+
+  [ ] 3.6 Maintenance Tracking
+        - View incoming maintenance requests (with photos)
+        - Update request status (Open, In Progress, Resolved)
+        - Assign requests to staff
+        - Track completion notes and costs
+
+  [ ] 3.7 Settings
+        - Owner profile and business info
+        - Property settings (name, address, house rules)
+        - Notification preferences
+
+================================================================================
+PHASE 4 — TENANT/BOARDER CORE FEATURES (Mobile)
+================================================================================
+Estimated Duration: 3-4 Weeks
+
+  [ ] 4.1 Room Discovery
+        - Browse available rooms by property/location
+        - Room detail page: photos, price, amenities, house rules
+        - (Optional V2) Virtual tour / 360-view support
+
+  [ ] 4.2 Booking & Application
+        - Online application form (personal info, employment/student status)
+        - Upload requirements: valid ID, proof of enrollment/employment
+        - Pay initial security deposit via PayMongo
+        - Digital lease agreement signing (PDF viewer + signature field)
+
+  [ ] 4.3 Tenant Portal
+        - View current lease details (room, dates, rent amount)
+        - Payment due dates and history
+        - Pay monthly rent via GCash / PayMaya / bank transfer (PayMongo)
+        - Download payment receipts (PDF)
+
+  [ ] 4.4 Maintenance Requests
+        - Submit maintenance request with title, description, and photos
+        - View request status updates in real time
+        - Rate/review service after completion
+
+  [ ] 4.5 Communication
+        - View announcements from the landlord
+        - Chat with landlord/manager
+        - Access house rules and contact directory
+
+================================================================================
+PHASE 5 — REAL-TIME FEATURES & NOTIFICATIONS
+================================================================================
+Estimated Duration: 1-2 Weeks
+
+  [ ] 5.1 In-App Chat (Socket.io)
+        - Real-time messaging between tenant and owner/staff
+        - Message history stored in PostgreSQL
+        - Unread message badge counter
+
+  [ ] 5.2 Push Notifications (Firebase Cloud Messaging)
+        - Payment due reminders (automated, scheduled)
+        - Maintenance request status updates
+        - New announcements
+        - New message received
+
+  [ ] 5.3 Real-Time Dashboard Updates (Owner)
+        - Live occupancy and payment status indicators
+        - Maintenance request queue live updates
+
+================================================================================
+PHASE 6 — PAYMENTS INTEGRATION
+================================================================================
+Estimated Duration: 1-2 Weeks
+
+  [ ] 6.1 PayMongo Integration
+        - Set up PayMongo API keys (test + live)
+        - Implement payment intent creation (backend)
+        - Implement webhook endpoint:
+            POST /api/webhooks/paymongo
+            Handles: payment.paid, payment.failed events
+        - Update payment record status on webhook receipt
+
+  [ ] 6.2 Supported Payment Channels
+        - GCash (e-wallet)
+        - PayMaya (e-wallet)
+        - Credit/Debit Cards (Visa, Mastercard)
+        - Online Banking (BancNet, Instapay)
+
+  [ ] 6.3 Receipt Generation
+        - Auto-generate PDF receipt on successful payment
+        - Store receipt URL in Cloudinary
+        - Notify tenant via push notification + in-app alert
+
+================================================================================
+PHASE 7 — TESTING & QUALITY ASSURANCE
+================================================================================
+Estimated Duration: 1-2 Weeks
+
+  [ ] 7.1 Backend Testing
+        - Unit tests for services (Jest)
+        - Integration tests for API endpoints (Supertest)
+        - Test all auth flows, payment webhooks, RBAC guards
+
+  [ ] 7.2 Frontend Testing
+        - Component tests (React Testing Library)
+        - E2E tests for critical flows (Playwright or Cypress):
+            - Login/Register
+            - Room creation
+            - Tenant payment flow
+
+  [ ] 7.3 Mobile Testing
+        - Test on iOS simulator (Expo Go) + Android emulator
+        - Test payment flows on staging PayMongo environment
+
+  [ ] 7.4 Security Audit
+        - Input validation and sanitization (Zod on backend)
+        - Rate limiting on auth + payment endpoints
+        - HTTPS enforcement
+        - Secure storage of sensitive keys (never in source code)
+
+================================================================================
+PHASE 8 — DEPLOYMENT & LAUNCH
+================================================================================
+Estimated Duration: 1 Week
+
+  [ ] 8.1 Backend Deployment
+        - Deploy Express API to Railway or Render
+        - Configure production environment variables
+        - Set up Redis instance (Railway plugin or Upstash)
+        - Run production database migrations
+
+  [ ] 8.2 Web Frontend Deployment
+        - Deploy React web app to Vercel
+        - Set up VITE_API_URL environment variable pointing to production API
+        - Configure custom domain (e.g., admin.hbms.ph)
+
+  [ ] 8.3 Mobile App Deployment
+        - Build with Expo EAS Build
+        - Submit to Google Play Store
+        - Submit to Apple App Store
+        - Configure over-the-air (OTA) updates via Expo Updates
+
+  [ ] 8.4 Monitoring & Observability
+        - Set up error tracking (Sentry for frontend + backend)
+        - Configure uptime monitoring (UptimeRobot or Better Uptime)
+        - Set up logging (Winston or Pino on backend)
+
+================================================================================
+PHASE SUMMARY & TIMELINE
+================================================================================
+
+  Phase 1 — Project Setup & Foundation          : Week 1–2
+  Phase 2 — Authentication System               : Week 2–3
+  Phase 3 — Owner/Admin Core Features (Web)     : Week 3–6
+  Phase 4 — Tenant/Boarder Features (Mobile)    : Week 5–8
+  Phase 5 — Real-Time Features & Notifications  : Week 8–9
+  Phase 6 — Payments Integration                : Week 9–10
+  Phase 7 — Testing & Quality Assurance         : Week 10–11
+  Phase 8 — Deployment & Launch                 : Week 11–12
+
+  Total Estimated Duration: ~12 Weeks (3 Months for MVP)
+
+================================================================================
+FUTURE FEATURES (POST-MVP / V2)
+================================================================================
+
+  - Boarder reviews and rating system for rooms/properties
+  - Virtual room tours (360-degree photo integration)
+  - AI-powered rent pricing suggestions (based on location/demand)
+  - Multi-property support for owner accounts managing multiple buildings
+  - Automated lease renewal reminders and digital re-signing
+  - Visitor logbook / guest registration module
+  - Staff management with individual login accounts and task assignment
+  - Integration with government IDs for tenant identity verification (eKYC)
+  - Expense analytics and profit/loss reporting with visual charts
+  - Referral system for tenant acquisition
+
+================================================================================
+END OF IMPLEMENTATION PLAN
+================================================================================
